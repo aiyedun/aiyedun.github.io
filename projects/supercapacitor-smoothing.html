@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Supercapacitor storage for smoothing wind turbine power | Rasheed Babatunde Aiyedun</title>
+  <meta name="claude:search" content="Personal portfolio website of a power systems and control engineer, with pages for research, projects with figures from reports and simulations, publications, experience and contact. Light layout with condensed headings and a dark oscilloscope-style illustration on the home page. Also known as an academic homepage or online CV.">
+  <meta name="description" content="Sizing and control of a 918 V nacelle pack that removes 0.2 to 2 Hz fluctuations from a 1.5 MW turbine.">
+  <meta name="author" content="Rasheed Babatunde Aiyedun">
+  <link rel="canonical" href="https://aiyedun.github.io/projects/supercapacitor-smoothing.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Supercapacitor storage for smoothing wind turbine power | Rasheed Babatunde Aiyedun">
+  <meta property="og:description" content="Sizing and control of a 918 V nacelle pack that removes 0.2 to 2 Hz fluctuations from a 1.5 MW turbine.">
+  <meta property="og:url" content="https://aiyedun.github.io/projects/supercapacitor-smoothing.html">
+  <meta property="og:image" content="https://aiyedun.github.io/assets/img/portrait.jpg">
+  <meta name="theme-color" content="#0F1E30">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/barlow-semi-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="home" href="../index.html">R. B. Aiyedun</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="../index.html">Home</a></li><li><a href="../about.html">About</a></li><li><a href="../research.html">Research</a></li><li><a href="../projects.html" aria-current="page">Projects</a></li><li><a href="../publications.html">Publications</a></li><li><a href="../experience.html">Experience</a></li><li><a href="../contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="page">
+    <header class="project-head wrap">
+      <p class="crumbs"><a href="../projects.html">Projects</a> / Converter control and grid stability</p>
+      <h1>Supercapacitor storage for smoothing wind turbine power</h1>
+      <p class="lede">Sizing and control of a 918 V nacelle pack that removes 0.2 to 2 Hz fluctuations from a 1.5 MW turbine.</p>
+    </header>
+    <article class="wrap prose">
+
+<dl class="facts"><dt>Context</dt><dd>Energy Storage Technologies course project at UPC Barcelona</dd><dt>When</dt><dd>September 2025 to January 2026</dd><dt>My role</dt><dd>Team of four. Each of us built every stage ourselves (turbine model, sizing, supercapacitor model); we compared results at each review and combined the strongest work into one final model</dd><dt>Tools</dt><dd>MATLAB/Simulink</dd></dl>
+<h2>Background</h2>
+<p>Turbulence makes a wind turbine's output flicker over seconds. Those fast swings, in roughly the 0.2 to 2 Hz range, pass straight into the grid. A battery could absorb them, but constant fast cycling wears it out. Supercapacitors handle very many fast cycles, so we asked whether a pack small enough to fit in the nacelle could smooth the output of a 1.5 MW turbine.</p>
+<figure><a class="zoom" href="../assets/img/supercap/concept.png" title="Open full size"><img src="../assets/img/supercap/concept.png" alt="Block diagram of the power smoothing scheme" width="1400" height="703" loading="lazy"></a><figcaption>The approach: a low-pass filter turns raw turbine power into a smooth grid reference, and the supercapacitor supplies or absorbs the difference.</figcaption></figure>
+
+<h2>Method</h2>
+<ul>
+<li>A turbulent wind speed series from an effective wind model drives a 1.5 MW turbine model.</li>
+<li>A third-order Butterworth low-pass filter at 0.4 Hz turns the raw power into a smooth reference for the grid.</li>
+<li>The supercapacitor exchanges the difference between the reference and the raw power, under a control logic that blocks charging or discharging at the voltage limits and estimates state of charge from the square of the voltage.</li>
+</ul>
+<div class="fig-pair"><figure><a class="zoom" href="../assets/img/supercap/wind-speed.png" title="Open full size"><img src="../assets/img/supercap/wind-speed.png" alt="Wind speed time series" width="1400" height="1050" loading="lazy"></a><figcaption>Wind speed input, 1,000 s.</figcaption></figure><figure><a class="zoom" href="../assets/img/supercap/smoothed-power.png" title="Open full size"><img src="../assets/img/supercap/smoothed-power.png" alt="Turbine power with and without smoothing" width="861" height="553" loading="lazy"></a><figcaption>Raw turbine power (green), filtered reference (blue) and power delivered with the supercapacitor (red).</figcaption></figure></div>
+
+<h2>Sizing</h2>
+<p>The compensation power and energy swing set the requirements: 96.06 kW and 428.66 kJ. With a converter current limit of 450 A, the operating window is 213.47 V to 853.82 V, which needs an equivalent capacitance of 1.2544 F. Nine commercial 102 V modules in series give a 918 V pack of 9.77 F, about 3.34 MJ usable over that window. It weighs 238.5 kg and takes 0.266 m³, less than 2% of the 12.25 t nacelle mass and under 1% of its roughly 40 m³ volume.</p>
+
+<h2>Results</h2>
+<p>In the frequency domain the effect is clear: the strong peaks near 0.6 Hz and 1.15 Hz in the raw output are gone from the power sent to the grid, while the slow average power is unchanged. State of charge stays inside its safe range through the whole run.</p>
+<figure><a class="zoom" href="../assets/img/supercap/psd-comparison.png" title="Open full size"><img src="../assets/img/supercap/psd-comparison.png" alt="Power spectrum with and without supercapacitor" width="796" height="658" loading="lazy" style="max-width:700px"></a><figcaption>Power spectrum of the grid-injected power, 0.2 to 2 Hz, without (blue) and with (orange) the supercapacitor.</figcaption></figure>
+<figure><a class="zoom" href="../assets/img/supercap/soc.png" title="Open full size"><img src="../assets/img/supercap/soc.png" alt="State of charge time series" width="891" height="482" loading="lazy" style="max-width:760px"></a><figcaption>Supercapacitor state of charge over the simulation.</figcaption></figure>
+<p><a href="https://drive.google.com/drive/folders/1CTdYsh9LkHhMjuNDfI3_AzhWWDpKCBl0">Project files</a></p>
+
+<nav class="pager" aria-label="More projects"><a href="capacity-expansion.html">Previous: Least-cost renewable capacity expansion for Tarragona</a><a href="control-at-htw-berlin.html">Next: Nonlinear converter control, EV control and an active filter lab</a></nav>
+    </article>
+  </main>
+
+  <footer class="site wrap">
+    <p>© 2026 Rasheed Babatunde Aiyedun. Last updated December 2026.</p>
+    <p><a href="mailto:rbaiyedun@gmail.com">rbaiyedun@gmail.com</a> &nbsp; <a href="https://www.linkedin.com/in/rasheedaiyedun/">LinkedIn</a> &nbsp; <a href="https://github.com/aiyedun">GitHub</a></p>
+  </footer>
+</body>
+</html>

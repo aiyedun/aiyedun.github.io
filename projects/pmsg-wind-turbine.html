@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Modelling and control of a PMSG-based Type 4 wind turbine | Rasheed Babatunde Aiyedun</title>
+  <meta name="claude:search" content="Personal portfolio website of a power systems and control engineer, with pages for research, projects with figures from reports and simulations, publications, experience and contact. Light layout with condensed headings and a dark oscilloscope-style illustration on the home page. Also known as an academic homepage or online CV.">
+  <meta name="description" content="A 20 kW direct-drive turbine in islanded and grid-connected operation, with pitch and converter control.">
+  <meta name="author" content="Rasheed Babatunde Aiyedun">
+  <link rel="canonical" href="https://aiyedun.github.io/projects/pmsg-wind-turbine.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Modelling and control of a PMSG-based Type 4 wind turbine | Rasheed Babatunde Aiyedun">
+  <meta property="og:description" content="A 20 kW direct-drive turbine in islanded and grid-connected operation, with pitch and converter control.">
+  <meta property="og:url" content="https://aiyedun.github.io/projects/pmsg-wind-turbine.html">
+  <meta property="og:image" content="https://aiyedun.github.io/assets/img/portrait.jpg">
+  <meta name="theme-color" content="#0F1E30">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/barlow-semi-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="home" href="../index.html">R. B. Aiyedun</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="../index.html">Home</a></li><li><a href="../about.html">About</a></li><li><a href="../research.html">Research</a></li><li><a href="../projects.html" aria-current="page">Projects</a></li><li><a href="../publications.html">Publications</a></li><li><a href="../experience.html">Experience</a></li><li><a href="../contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="page">
+    <header class="project-head wrap">
+      <p class="crumbs"><a href="../projects.html">Projects</a> / Control of converters and vehicles</p>
+      <h1>Modelling and control of a PMSG-based Type 4 wind turbine</h1>
+      <p class="lede">A 20 kW direct-drive turbine in islanded and grid-connected operation, with pitch and converter control.</p>
+    </header>
+    <article class="wrap prose">
+
+<dl class="facts"><dt>Context</dt><dd>Dynamics and Control of Systems (DYCOS) course project, École Centrale de Nantes, supervised by Amir H. Abolmasoumi</dd><dt>When</dt><dd>September to December 2024</dd><dt>My role</dt><dd>Team of seven. I parameterised the turbine and the permanent magnet synchronous generator from datasheets and connected the subsystems into one model. Teammates designed the pitch and converter controllers</dd><dt>Tools</dt><dd>MATLAB/Simulink</dd></dl>
+<h2>Background</h2>
+<p>A Type 4 wind turbine connects its generator to the grid through a full-power converter. That decouples the rotor speed from the grid frequency, and with a permanent magnet generator it allows a direct drive with no gearbox. The project modelled the whole chain and tested it as an island supplying a load and connected to the grid.</p>
+<figure><a class="zoom" href="../assets/img/pmsg/block-diagram.png" title="Open full size"><img src="../assets/img/pmsg/block-diagram.png" alt="Block diagram of the wind turbine system" width="810" height="254" loading="lazy"></a><figcaption>The chain modelled: wind turbine, direct-drive train, PMSG, rectifier, inverter and RL filter to the grid.</figcaption></figure>
+
+<h2>What I did</h2>
+<p>I turned datasheet values into model parameters: a 20 kW generator with 18 pole pairs, rated at 211 rpm, stator resistance 0.176 Ω, dq inductance 4.48 mH, permanent magnet flux 0.92 Wb and total inertia 1.8 kg m². I then connected the aerodynamic, mechanical and electrical subsystems so the full model ran as one.</p>
+<figure><a class="zoom" href="../assets/img/pmsg/turbine-characteristics.png" title="Open full size"><img src="../assets/img/pmsg/turbine-characteristics.png" alt="Turbine power characteristics" width="393" height="331" loading="lazy" style="max-width:480px"></a><figcaption>Turbine power against rotor speed for wind speeds from 6 to 12 m/s, at zero pitch.</figcaption></figure>
+
+<h2>Results</h2>
+<p>Without pitch control, the islanded turbine over-sped and over-generated in strong wind, and voltage and frequency were unstable. Pitch control improved power regulation but frequency settled slowly. Adding the DC-AC converter with dual-loop PI control held voltage and frequency at 50 Hz under varying wind and varying load, with low harmonic distortion. In grid-connected mode the system exported its surplus and stayed synchronised.</p>
+<figure><a class="zoom" href="../assets/img/pmsg/grid-connected.png" title="Open full size"><img src="../assets/img/pmsg/grid-connected.png" alt="Grid-connected simulation results" width="1200" height="566" loading="lazy"></a><figcaption>Grid-connected operation under varying wind: output power, wind profile and three-phase voltages and currents.</figcaption></figure>
+
+<h2>Now</h2>
+<p>I am rebuilding this system on my own, from scratch, so that I understand every block and every loop rather than only my part of it. My rebuild runs islanded, with the grid-side converter forming voltage and frequency itself.</p>
+
+<nav class="pager" aria-label="More projects"><a href="control-at-htw-berlin.html">Previous: Nonlinear converter control, EV control and an active filter lab</a><a href="wind-speed-forecasting-nigeria.html">Next: Wind speed forecasting for Northern Nigeria</a></nav>
+    </article>
+  </main>
+
+  <footer class="site wrap">
+    <p>© 2026 Rasheed Babatunde Aiyedun. Last updated December 2026.</p>
+    <p><a href="mailto:rbaiyedun@gmail.com">rbaiyedun@gmail.com</a> &nbsp; <a href="https://www.linkedin.com/in/rasheedaiyedun/">LinkedIn</a> &nbsp; <a href="https://github.com/aiyedun">GitHub</a></p>
+  </footer>
+</body>
+</html>

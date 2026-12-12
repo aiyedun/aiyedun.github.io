@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Least-cost renewable capacity expansion for Tarragona | Rasheed Babatunde Aiyedun</title>
+  <meta name="claude:search" content="Personal portfolio website of a power systems and control engineer, with pages for research, projects with figures from reports and simulations, publications, experience and contact. Light layout with condensed headings and a dark oscilloscope-style illustration on the home page. Also known as an academic homepage or online CV.">
+  <meta name="description" content="An 8,760-hour linear programme that sizes and dispatches nuclear, gas, solar, wind and storage for renewable targets up to 100%.">
+  <meta name="author" content="Rasheed Babatunde Aiyedun">
+  <link rel="canonical" href="https://aiyedun.github.io/projects/capacity-expansion.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Least-cost renewable capacity expansion for Tarragona | Rasheed Babatunde Aiyedun">
+  <meta property="og:description" content="An 8,760-hour linear programme that sizes and dispatches nuclear, gas, solar, wind and storage for renewable targets up to 100%.">
+  <meta property="og:url" content="https://aiyedun.github.io/projects/capacity-expansion.html">
+  <meta property="og:image" content="https://aiyedun.github.io/assets/img/portrait.jpg">
+  <meta name="theme-color" content="#0F1E30">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/barlow-semi-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="home" href="../index.html">R. B. Aiyedun</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="../index.html">Home</a></li><li><a href="../about.html">About</a></li><li><a href="../research.html">Research</a></li><li><a href="../projects.html" aria-current="page">Projects</a></li><li><a href="../publications.html">Publications</a></li><li><a href="../experience.html">Experience</a></li><li><a href="../contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="page">
+    <header class="project-head wrap">
+      <p class="crumbs"><a href="../projects.html">Projects</a> / Power system modelling and optimisation</p>
+      <h1>Least-cost renewable capacity expansion for Tarragona</h1>
+      <p class="lede">An 8,760-hour linear programme that sizes and dispatches nuclear, gas, solar, wind and storage for renewable targets up to 100%.</p>
+    </header>
+    <article class="wrap prose">
+
+<dl class="facts"><dt>Context</dt><dd>Integration of Renewable Energy Systems into the Grid, UPC Barcelona, supervised by Paula Muñoz</dd><dt>When</dt><dd>Autumn semester 2025</dd><dt>My role</dt><dd>Group project of three students</dd><dt>Data</dt><dd>Hourly solar and wind profiles from Renewables.ninja, cost data based on the NREL Annual Technology Baseline, and actual regional demand of 46,087 GWh a year</dd><dt>Tools</dt><dd>Python, Pyomo, HiGHS solver</dd></dl>
+<h2>Background</h2>
+<p>The EU's revised Renewable Energy Directive sets a binding target of at least 42.5% renewable energy by 2030. A planner then has to decide which plants to build, and how big, so that demand is met every hour at the lowest cost as the renewable share rises. We applied this to the province of Tarragona in Catalonia.</p>
+
+<h2>The model</h2>
+<p>A linear programme decides installed capacity and hourly dispatch of nuclear, gas, solar and wind together, over all 8,760 hours of a year, with an optional 10-hour battery. Constraints keep supply equal to demand every hour, respect each plant's hourly availability and enforce the annual renewable share. Solar and wind have a 25-year life inside a 50-year horizon, so their replacement cost is included.</p>
+<figure><a class="zoom" href="../assets/img/capacity/dispatch-week.png" title="Open full size"><img src="../assets/img/capacity/dispatch-week.png" alt="Stacked dispatch chart for one week" width="1299" height="459" loading="lazy"></a><figcaption>Dispatch in a representative week: nuclear runs flat, gas follows the net load, and solar and wind fill the rest.</figcaption></figure>
+
+<h2>Results</h2>
+<p>Left to minimise cost alone, the model chose a 33% renewable share, or 30% once replacement costs were counted. Raising the target increases cost slowly up to about 80%. Beyond 80 to 90% cost climbs steeply, because covering the worst low-wind, low-sun hours needs a large overbuild of wind and solar. Nuclear disappears from the mix above about 80%.</p>
+<figure><a class="zoom" href="../assets/img/capacity/energy-share.png" title="Open full size"><img src="../assets/img/capacity/energy-share.png" alt="Area chart of generation share against renewable target" width="1400" height="856" loading="lazy"></a><figcaption>Share of annual energy by technology as the renewable target rises from 0 to 100%.</figcaption></figure>
+<figure><a class="zoom" href="../assets/img/capacity/base-mix.png" title="Open full size"><img src="../assets/img/capacity/base-mix.png" alt="Pie charts of the base-case generation mix" width="1299" height="459" loading="lazy"></a><figcaption>Least-cost energy mix with and without replacement costs. Counting replacement shifts some energy from wind to gas.</figcaption></figure>
+<p>Adding the battery lowered the system cost of energy and made high targets more affordable, because stored surplus replaces part of the overbuild. A ±50% sensitivity analysis on every cost showed what the system is exposed to. Without storage, wind CAPEX mattered most. With storage, gas OPEX gave the widest swing, moving system LCOE from 102.7 to 130.9 €/MWh, with wind CAPEX second.</p>
+<figure><a class="zoom" href="../assets/img/capacity/sensitivity-battery.png" title="Open full size"><img src="../assets/img/capacity/sensitivity-battery.png" alt="Heat map and line chart of LCOE sensitivity" width="1542" height="528" loading="lazy"></a><figcaption>Sensitivity of system LCOE (€/MWh) to ±50% changes in each cost, with storage. Gas OPEX produces the widest range.</figcaption></figure>
+
+<h2>Recommendations</h2>
+<ul>
+<li>Aim for 90% renewables rather than 100%: the last 10% needs very large investment to cover seasonal gaps that short-duration batteries cannot bridge.</li>
+<li>Reduce exposure to gas prices through long-term contracts or a price-stable alternative such as green hydrogen.</li>
+<li>Favour hybrid plants that pair generation with storage over standalone wind or solar farms.</li>
+</ul>
+<p><a href="https://drive.google.com/drive/folders/1u8rA_jQHCaZkb5EkUjH6Ks34zHV1GQsy">Project files</a></p>
+
+<nav class="pager" aria-label="More projects"><a href="electricity-market-ml.html">Previous: Analysing the Spanish electricity market with machine learning</a><a href="supercapacitor-smoothing.html">Next: Supercapacitor storage for smoothing wind turbine power</a></nav>
+    </article>
+  </main>
+
+  <footer class="site wrap">
+    <p>© 2026 Rasheed Babatunde Aiyedun. Last updated December 2026.</p>
+    <p><a href="mailto:rbaiyedun@gmail.com">rbaiyedun@gmail.com</a> &nbsp; <a href="https://www.linkedin.com/in/rasheedaiyedun/">LinkedIn</a> &nbsp; <a href="https://github.com/aiyedun">GitHub</a></p>
+  </footer>
+</body>
+</html>

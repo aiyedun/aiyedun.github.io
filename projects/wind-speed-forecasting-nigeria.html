@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wind speed forecasting for Northern Nigeria | Rasheed Babatunde Aiyedun</title>
+  <meta name="claude:search" content="Personal portfolio website of a power systems and control engineer, with pages for research, projects with figures from reports and simulations, publications, experience and contact. Light layout with condensed headings and a dark oscilloscope-style illustration on the home page. Also known as an academic homepage or online CV.">
+  <meta name="description" content="My first research project: an LSTM forecast (R² 0.9987) aimed at replacing diesel generators at telecom base stations.">
+  <meta name="author" content="Rasheed Babatunde Aiyedun">
+  <link rel="canonical" href="https://aiyedun.github.io/projects/wind-speed-forecasting-nigeria.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Wind speed forecasting for Northern Nigeria | Rasheed Babatunde Aiyedun">
+  <meta property="og:description" content="My first research project: an LSTM forecast (R² 0.9987) aimed at replacing diesel generators at telecom base stations.">
+  <meta property="og:url" content="https://aiyedun.github.io/projects/wind-speed-forecasting-nigeria.html">
+  <meta property="og:image" content="https://aiyedun.github.io/assets/img/portrait.jpg">
+  <meta name="theme-color" content="#0F1E30">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/barlow-semi-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="home" href="../index.html">R. B. Aiyedun</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="../index.html">Home</a></li><li><a href="../about.html">About</a></li><li><a href="../research.html">Research</a></li><li><a href="../projects.html" aria-current="page">Projects</a></li><li><a href="../publications.html">Publications</a></li><li><a href="../experience.html">Experience</a></li><li><a href="../contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="page">
+    <header class="project-head wrap">
+      <p class="crumbs"><a href="../projects.html">Projects</a> / Machine learning for energy systems</p>
+      <h1>Wind speed forecasting for Northern Nigeria</h1>
+      <p class="lede">My first research project: an LSTM forecast (R² 0.9987) aimed at replacing diesel generators at telecom base stations.</p>
+    </header>
+    <article class="wrap prose">
+
+<dl class="facts"><dt>Context</dt><dd>Final-year thesis, B.Tech Electronic and Electrical Engineering, Ladoke Akintola University of Technology</dd><dt>When</dt><dd>January to June 2023</dd><dt>My role</dt><dd>Individual project, supervised by Prof. David Oluwagbenga Aborisade</dd><dt>Data</dt><dd>Daily wind speed records from the Nigerian Meteorological Agency</dd><dt>Tools</dt><dd>Python, TensorFlow</dd><dt>Outcome</dt><dd>Faculty Award for Best Final-Year Thesis (Engineering Forum of Nigerians, UK) and a journal article accepted in July 2024</dd></dl>
+<h2>Background</h2>
+<p>During my internship I maintained Airtel base stations around Ibadan. Many of them ran on diesel generators that were noisy, polluting and often broke down, and I spent weeks troubleshooting next to them. I started asking whether turbines mounted on the towers, combined with solar panels and batteries, could replace them. Any such design needs a good wind forecast first, so that became my thesis.</p>
+
+<h2>What I did</h2>
+<p>I built a custom dataset from Nigerian Meteorological Agency records and trained a long short-term memory (LSTM) network in TensorFlow to predict daily wind speed in Northern Nigeria.</p>
+
+<h2>Results</h2>
+<p>On the test data the model reached MAPE 0.0416, MSE 0.0234, MAE 0.1199 and R² 0.9987. The work won the faculty's best final-year thesis award and was accepted as a journal article in July 2024, under the title <cite>Wind Speed Prediction for Renewable Energy Planning in North-West Nigeria Using Long Short Term Memory Model</cite>.</p>
+<p>It was the start of a thread I have followed since: from forecasting renewable supply, to how converters connect it to the grid, to how demand responds to price.</p>
+<p><a href="https://github.com/aiyedun/Wind-sped-prediction">Code on GitHub</a></p>
+
+<nav class="pager" aria-label="More projects"><a href="pmsg-wind-turbine.html">Previous: Modelling and control of a PMSG-based Type 4 wind turbine</a><a href="../projects.html">All projects</a></nav>
+    </article>
+  </main>
+
+  <footer class="site wrap">
+    <p>© 2026 Rasheed Babatunde Aiyedun. Last updated December 2026.</p>
+    <p><a href="mailto:rbaiyedun@gmail.com">rbaiyedun@gmail.com</a> &nbsp; <a href="https://www.linkedin.com/in/rasheedaiyedun/">LinkedIn</a> &nbsp; <a href="https://github.com/aiyedun">GitHub</a></p>
+  </footer>
+</body>
+</html>

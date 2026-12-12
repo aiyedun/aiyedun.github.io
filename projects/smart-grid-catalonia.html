@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Upgrading a weak 110 kV network in Catalonia | Rasheed Babatunde Aiyedun</title>
+  <meta name="claude:search" content="Personal portfolio website of a power systems and control engineer, with pages for research, projects with figures from reports and simulations, publications, experience and contact. Light layout with condensed headings and a dark oscilloscope-style illustration on the home page. Also known as an academic homepage or online CV.">
+  <meta name="description" content="Time-series power flow, reliability costs and three upgrade options; renewables cut annual cost from €62.4M to €23.6M.">
+  <meta name="author" content="Rasheed Babatunde Aiyedun">
+  <link rel="canonical" href="https://aiyedun.github.io/projects/smart-grid-catalonia.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Upgrading a weak 110 kV network in Catalonia | Rasheed Babatunde Aiyedun">
+  <meta property="og:description" content="Time-series power flow, reliability costs and three upgrade options; renewables cut annual cost from €62.4M to €23.6M.">
+  <meta property="og:url" content="https://aiyedun.github.io/projects/smart-grid-catalonia.html">
+  <meta property="og:image" content="https://aiyedun.github.io/assets/img/portrait.jpg">
+  <meta name="theme-color" content="#0F1E30">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/barlow-semi-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="home" href="../index.html">R. B. Aiyedun</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="../index.html">Home</a></li><li><a href="../about.html">About</a></li><li><a href="../research.html">Research</a></li><li><a href="../projects.html" aria-current="page">Projects</a></li><li><a href="../publications.html">Publications</a></li><li><a href="../experience.html">Experience</a></li><li><a href="../contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="page">
+    <header class="project-head wrap">
+      <p class="crumbs"><a href="../projects.html">Projects</a> / Power system modelling and optimisation</p>
+      <h1>Upgrading a weak 110 kV network in Catalonia</h1>
+      <p class="lede">Time-series power flow, reliability costs and three upgrade options; renewables cut annual cost from €62.4M to €23.6M.</p>
+    </header>
+    <article class="wrap prose">
+
+<dl class="facts"><dt>Context</dt><dd>Smart Grids course project at UPC Barcelona, supervised by Vinicius Gadelha</dd><dt>When</dt><dd>September 2025 to January 2026</dd><dt>My role</dt><dd>Team of four. I built the network model, the 24-hour time-series power flow, the reliability and failure-rate analysis and the cost comparison, and led the renewable integration option and its cost optimisation</dd><dt>Tools</dt><dd>Python, PandaPower, Plotly</dd><dt>Data</dt><dd>Hourly generation and demand profiles from Red Eléctrica de España (ESIOS)</dd></dl>
+<h2>Background</h2>
+<p>Each team was given a deliberately weak 110 kV network in Catalonia. Four load centres, Lleida, Montblanc, Manresa and Tàrrega, are supplied by one nuclear unit and by imports through the external grid. The task was to find out what is wrong with it, fix it in stages, and justify every fix in euros.</p>
+<figure class="photo"><a class="zoom" href="../assets/img/smartgrid/region-map.png" title="Open full size"><img src="../assets/img/smartgrid/region-map.png" alt="Map of the study region in Catalonia" width="1400" height="1001" loading="lazy"></a><figcaption>The network: consumption points, the nuclear plant, candidate sites for solar, wind and storage, and single and double lines.</figcaption></figure>
+
+<h2>Diagnosing the base case</h2>
+<p>I ran a 24-hour AC time-series power flow in PandaPower with real Red Eléctrica profiles. Six buses fell below the 0.9 p.u. limit, with the lowest voltage at bus 15, 0.8061 p.u. Transformer 1 peaked at 119.67% of its rating. Imports covered 37% of the day's 6,294 MWh of demand.</p>
+<p>Failure-rate models for lines and transformers turned overloads into expected downtime and energy-not-served penalties. Together with imports, the base case cost about €62.4 million a year to run.</p>
+<figure><a class="zoom" href="../assets/img/smartgrid/base-voltages.png" title="Open full size"><img src="../assets/img/smartgrid/base-voltages.png" alt="Bus voltage profiles for the base case" width="1298" height="360" loading="lazy"></a><figcaption>Base case bus voltages over 24 hours. Several buses sit well below 0.9 p.u. through the day.</figcaption></figure>
+<figure><a class="zoom" href="../assets/img/smartgrid/base-transformer-loading.png" title="Open full size"><img src="../assets/img/smartgrid/base-transformer-loading.png" alt="Transformer loading for the base case" width="1298" height="360" loading="lazy"></a><figcaption>Base case transformer loading. Transformer 1 (red) exceeds 100% for most of the day and peaks at 119.67%.</figcaption></figure>
+
+<h2>Upgrades</h2>
+<p>Phase 1 added lines so the network meets the N-1 criterion. Phase 2 compared three options built on top of it:</p>
+<ul>
+<li><strong>Renewables:</strong> a 120 MWp solar plant at Falset and a 31 MW wind farm at Conesa, five Vestas V162 turbines of 6.2 MW placed on 5.5 km² with 7D by 5D spacing. Investment of about €70.6 million for the solar plant and €27.5 million for the wind farm.</li>
+<li><strong>Storage and HVDC:</strong> a battery at Valls with an HVDC link.</li>
+<li><strong>Demand response:</strong> a time-of-use tariff that shifts flexible load into cheaper hours.</li>
+</ul>
+<figure><a class="zoom" href="../assets/img/smartgrid/solution1-generation.png" title="Open full size"><img src="../assets/img/smartgrid/solution1-generation.png" alt="Hourly generation with solar and wind added" width="1299" height="360" loading="lazy"></a><figcaption>Renewables option, hourly generation: solar (green) covers the middle of the day and imports from the external grid (red) fall, briefly turning into exports.</figcaption></figure>
+<div class="table-wrap"><table>
+<thead><tr><th>Scenario</th><th class="num">Annual operating cost</th><th class="num">Saving against base case</th></tr></thead>
+<tbody>
+<tr><td>Base case</td><td class="num">€62.43M</td><td class="num">n/a</td></tr>
+<tr><td>Phase 1, N-1 lines</td><td class="num">€59.29M</td><td class="num">€3.14M</td></tr>
+<tr><td>Renewables</td><td class="num">€23.57M</td><td class="num">€38.86M</td></tr>
+<tr><td>Storage and HVDC</td><td class="num">€48.35M</td><td class="num">€14.08M</td></tr>
+<tr><td>Demand response</td><td class="num">€53.32M</td><td class="num">€9.10M</td></tr>
+</tbody>
+<caption>Annual operating cost of each scenario: imported energy plus transformer and line failure penalties.</caption>
+</table></div>
+<figure><a class="zoom" href="../assets/img/smartgrid/bess-profile.png" title="Open full size"><img src="../assets/img/smartgrid/bess-profile.png" alt="Battery charge and discharge profile" width="1400" height="389" loading="lazy"></a><figcaption>Storage option: the battery charges in the early hours and discharges through the evening peak.</figcaption></figure>
+
+<h2>What we found</h2>
+<p>The renewables option was by far the cheapest to run. It removed every line overload, with the worst line at 60.33%, but transformer 1 still peaked at 109.32% and stayed above 80% for 19 hours, so the transformer remains the bottleneck. Demand response saved money but, with the tariff as defined, pushed shifted load onto the morning ramp and raised transformer 1 to 114.79% at 07:00. Our recommendation was to use demand response only alongside physical upgrades, with the cheap period ending earlier.</p>
+<p>The team also mapped a smart irrigation use case for the farmland around Igualada onto the five layers of the Smart Grid Architecture Model. We chose the layers together; one teammate completed the mapping.</p>
+
+<nav class="pager" aria-label="More projects"><a href="grid-following-converter.html">Previous: Modelling and control of a grid-following voltage source converter</a><a href="electricity-market-ml.html">Next: Analysing the Spanish electricity market with machine learning</a></nav>
+    </article>
+  </main>
+
+  <footer class="site wrap">
+    <p>© 2026 Rasheed Babatunde Aiyedun. Last updated December 2026.</p>
+    <p><a href="mailto:rbaiyedun@gmail.com">rbaiyedun@gmail.com</a> &nbsp; <a href="https://www.linkedin.com/in/rasheedaiyedun/">LinkedIn</a> &nbsp; <a href="https://github.com/aiyedun">GitHub</a></p>
+  </footer>
+</body>
+</html>

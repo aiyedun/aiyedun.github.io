@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research | Rasheed Babatunde Aiyedun</title>
+  <meta name="claude:search" content="Personal portfolio website of a power systems and control engineer, with pages for research, projects with figures from reports and simulations, publications, experience and contact. Light layout with condensed headings and a dark oscilloscope-style illustration on the home page. Also known as an academic homepage or online CV.">
+  <meta name="description" content="Research areas, current work and open questions of Rasheed Babatunde Aiyedun: converter control, grid stability, power system modelling and machine learning for energy.">
+  <meta name="author" content="Rasheed Babatunde Aiyedun">
+  <link rel="canonical" href="https://aiyedun.github.io/research.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Research | Rasheed Babatunde Aiyedun">
+  <meta property="og:description" content="Research areas, current work and open questions of Rasheed Babatunde Aiyedun: converter control, grid stability, power system modelling and machine learning for energy.">
+  <meta property="og:url" content="https://aiyedun.github.io/research.html">
+  <meta property="og:image" content="https://aiyedun.github.io/assets/img/portrait.jpg">
+  <meta name="theme-color" content="#0F1E30">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/barlow-semi-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="home" href="index.html">R. B. Aiyedun</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="research.html" aria-current="page">Research</a></li><li><a href="projects.html">Projects</a></li><li><a href="publications.html">Publications</a></li><li><a href="experience.html">Experience</a></li><li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="page">
+    <header class="pagehead wrap">
+      <h1>Research</h1>
+      <p class="lede">My work sits where renewable generation, power electronics and data meet: how converter-based plants keep the grid stable, how networks and generation are planned, and how demand responds to price.</p>
+    </header>
+    <section class="sec wrap" aria-labelledby="h-strands">
+      <h2 id="h-strands">Four areas</h2>
+      <div class="strands"><div class="strand" id="converter"><h3>Converter control and grid stability</h3><p>How converter-based plants behave on weak grids: cascade control of grid-following converters, PLL dynamics, impedance-based retuning, and storage that smooths fast power swings.</p><ul><li><a href="projects/grid-following-converter.html">Modelling and control of a grid-following voltage source converter</a></li><li><a href="projects/supercapacitor-smoothing.html">Supercapacitor storage for smoothing wind turbine power</a></li></ul></div><div class="strand" id="modelling"><h3>Power system modelling and optimisation</h3><p>Network studies and planning: time-series power flow, reliability and failure costs, N-1 upgrades, and least-cost capacity expansion over all 8,760 hours of a year.</p><ul><li><a href="projects/smart-grid-catalonia.html">Upgrading a weak 110 kV network in Catalonia</a></li><li><a href="projects/capacity-expansion.html">Least-cost renewable capacity expansion for Tarragona</a></li></ul></div><div class="strand" id="ml"><h3>Machine learning for energy systems</h3><p>Forecasting and segmentation with real data: household demand under dynamic tariffs, cold-start forecasting, electricity price forecasting and wind forecasting.</p><ul><li><a href="projects/household-demand-forecasting.html">Household electricity demand forecasting with dynamic tariff signals</a></li><li><a href="projects/electricity-market-ml.html">Analysing the Spanish electricity market with machine learning</a></li><li><a href="projects/wind-speed-forecasting-nigeria.html">Wind speed forecasting for Northern Nigeria</a></li></ul></div><div class="strand" id="control"><h3>Control of converters and vehicles</h3><p>Control design on nonlinear plants: wind turbine pitch and converter control, PV converter control from linearisation to feedback linearisation, and EV drive control.</p><ul><li><a href="projects/pmsg-wind-turbine.html">Modelling and control of a PMSG-based Type 4 wind turbine</a></li><li><a href="projects/control-at-htw-berlin.html">Nonlinear converter control, EV control and an active filter lab</a></li></ul></div></div>
+    </section>
+
+    <section class="sec wrap prose" id="now" aria-labelledby="h-now">
+      <h2 id="h-now">What I am working on now</h2>
+      <h3>Rebuilding a back-to-back converter in grid-forming mode</h3>
+      <p>I first met a back-to-back converter in the <a href="projects/pmsg-wind-turbine.html">team wind turbine project</a> at École Centrale de Nantes, where I handled the turbine and generator side. I am now building one from scratch in Simulink to understand every block and every loop myself. It runs islanded, so the grid-side converter sets voltage and frequency itself from a fixed reference rather than following a grid. My <a href="projects/grid-following-converter.html">grid-following converter</a> needed half its power taken away to survive at SCR 1; this rebuild is how I am learning the alternative.</p>
+      <h3>Hybrid power plant control</h3>
+      <p>I am studying how one plant controller can coordinate wind, solar and a battery behind a single connection point by what each asset can deliver, its headroom, ramp rate and how long it can sustain support, rather than by what technology it is. In a frequency event, local controllers respond within the first second using gains the plant controller set in advance, and the plant controller then shares the load out again as the battery's energy runs down.</p>
+      <h3>Grid codes and short-circuit studies</h3>
+      <p>I completed DIgSILENT PowerFactory training in November 2026 and am working through the EU Requirements for Generators (RfG) for power park modules and IEC 60909 short-circuit calculation. The next step is to run the short-circuit calculation in PandaPower on the 110 kV network from my <a href="projects/smart-grid-catalonia.html">smart grid project</a>, to get the short-circuit power and ratio at each bus.</p>
+      <h3>Journal article</h3>
+      <p>With Fraunhofer ISE I am turning my <a href="projects/household-demand-forecasting.html">master's thesis</a> into a journal article on household price response and cold-start forecasting in a German field trial. It is in internal review, for submission to Applied Energy.</p>
+    </section>
+
+    <section class="sec wrap prose" aria-labelledby="h-questions">
+      <h2 id="h-questions">Questions I want to pursue</h2>
+      <p>Each of these grew out of a result in my own work.</p>
+      <ol>
+        <li><strong>Weak grids.</strong> At SCR 1 my grid-following converter only stayed stable at half power. How much of that lost capability can retuning the PLL and outer loops, or adding virtual impedance, win back before grid-forming control becomes the better choice, and what does each option cost?</li>
+        <li><strong>Hybrid plants.</strong> Can a plant controller that sees only each asset's capability share fast frequency support between wind, solar and storage as well as a controller written for each technology, and how should it reallocate as the battery's energy falls?</li>
+        <li><strong>Assets without history.</strong> My cold-start forecasts used peer households in place of a customer's own data. How quickly should a forecaster shift weight to the customer's own measurements as they build up, and does the same approach work for new buildings, electrified fleets or unobserved feeders?</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="site wrap">
+    <p>© 2026 Rasheed Babatunde Aiyedun. Last updated December 2026.</p>
+    <p><a href="mailto:rbaiyedun@gmail.com">rbaiyedun@gmail.com</a> &nbsp; <a href="https://www.linkedin.com/in/rasheedaiyedun/">LinkedIn</a> &nbsp; <a href="https://github.com/aiyedun">GitHub</a></p>
+  </footer>
+</body>
+</html>

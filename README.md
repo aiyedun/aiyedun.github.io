@@ -4,16 +4,23 @@ Personal website of Rasheed Babatunde Aiyedun, power systems and control enginee
 
 Live at https://aiyedun.github.io
 
-## Files
+## Pages
 
-- `index.html`: the whole site. Text, layout, fonts and the tab icon are all inside this one file, and the page makes no requests to Google or any other third party.
-- `FONT-LICENSES.txt`: licences for the two embedded fonts (SIL Open Font License).
+- `index.html`: home page with summary, selected projects and current work
+- `about.html`, `research.html`, `projects.html`, `publications.html`, `experience.html`, `contact.html`
+- `projects/`: one page per project, with figures from the original reports, notebooks and lab measurements
+- `404.html`: shown for any address that does not exist
 
-## Optional files
+## Assets
 
-- `photo.jpg`: upload a portrait (about 4:5, for example 800 x 1000 px) and it appears next to your name.
-- `cv.pdf`: upload your CV and a "CV (PDF)" link appears beside Email, LinkedIn and GitHub.
+- `assets/site.css`: the shared look of every page
+- `assets/img/`: portrait and project figures
+- `assets/fonts/`: Barlow Semi Condensed and Source Serif 4, self-hosted under the SIL Open Font License, so the site makes no requests to Google or any other third party
 
-## Updating the text
+## Optional
 
-Open `index.html` on GitHub, click the pencil icon, press Ctrl+F (Cmd+F on Mac) to find the sentence you want to change, edit it, and click "Commit changes". The site updates within a minute or two.
+- `cv.pdf`: upload a CV with this exact name next to `index.html` and a "CV (PDF)" link appears on the home page.
+
+## Editing text
+
+Open the page on GitHub, click the pencil icon, use Ctrl+F to find the sentence, edit it and click "Commit changes". The site updates within a minute or two.

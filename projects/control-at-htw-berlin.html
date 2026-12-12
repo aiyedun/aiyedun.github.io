@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nonlinear converter control, EV control and an active filter lab | Rasheed Babatunde Aiyedun</title>
+  <meta name="claude:search" content="Personal portfolio website of a power systems and control engineer, with pages for research, projects with figures from reports and simulations, publications, experience and contact. Light layout with condensed headings and a dark oscilloscope-style illustration on the home page. Also known as an academic homepage or online CV.">
+  <meta name="description" content="Feedback linearisation against state feedback on a PV buck-boost converter, an EV drive model, and harmonic compensation on a real 400 V test bench.">
+  <meta name="author" content="Rasheed Babatunde Aiyedun">
+  <link rel="canonical" href="https://aiyedun.github.io/projects/control-at-htw-berlin.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Nonlinear converter control, EV control and an active filter lab | Rasheed Babatunde Aiyedun">
+  <meta property="og:description" content="Feedback linearisation against state feedback on a PV buck-boost converter, an EV drive model, and harmonic compensation on a real 400 V test bench.">
+  <meta property="og:url" content="https://aiyedun.github.io/projects/control-at-htw-berlin.html">
+  <meta property="og:image" content="https://aiyedun.github.io/assets/img/portrait.jpg">
+  <meta name="theme-color" content="#0F1E30">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/barlow-semi-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="home" href="../index.html">R. B. Aiyedun</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="../index.html">Home</a></li><li><a href="../about.html">About</a></li><li><a href="../research.html">Research</a></li><li><a href="../projects.html" aria-current="page">Projects</a></li><li><a href="../publications.html">Publications</a></li><li><a href="../experience.html">Experience</a></li><li><a href="../contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="page">
+    <header class="project-head wrap">
+      <p class="crumbs"><a href="../projects.html">Projects</a> / Control of converters and vehicles</p>
+      <h1>Nonlinear converter control, EV control and an active filter lab</h1>
+      <p class="lede">Feedback linearisation against state feedback on a PV buck-boost converter, an EV drive model, and harmonic compensation on a real 400 V test bench.</p>
+    </header>
+    <article class="wrap prose">
+
+<dl class="facts"><dt>Context</dt><dd>Second semester of the DREAM master's at HTW Berlin</dd><dt>When</dt><dd>April to July 2025</dd><dt>My role</dt><dd>Converter control assignments in a pair; active filter lab in a group of four; EV control as coursework</dd><dt>Tools</dt><dd>MATLAB/Simulink, LTspice, Fluke 435 power quality analyser</dd></dl>
+<h2>Controlling a PV buck-boost converter</h2>
+<p>In Modern Methods in Feedback Control (Dr.-Ing. Stephan Kusche) a classmate and I worked on one system all semester: a buck-boost DC-DC converter fed by a PV array, a nonlinear plant whose behaviour depends on its operating point. Each week we added a method: linearisation around equilibrium points, state feedback with integral action, a Luenberger observer, LQR, sliding mode control, extremum seeking and feedback linearisation.</p>
+<p>We derived the models by hand first, then checked them in simulation. Near an equilibrium the linearised model followed the nonlinear one closely, which told us where linear design was safe to use.</p>
+<div class="fig-pair"><figure class="photo"><a class="zoom" href="../assets/img/htw/handwritten-linearisation.jpg" title="Open full size"><img src="../assets/img/htw/handwritten-linearisation.jpg" alt="Handwritten derivation of the linearised model" width="900" height="1204" loading="lazy"></a><figcaption>Our hand derivation of the linearised converter model, the first step before any simulation.</figcaption></figure><figure><a class="zoom" href="../assets/img/htw/linear-vs-nonlinear.png" title="Open full size"><img src="../assets/img/htw/linear-vs-nonlinear.png" alt="Linear and nonlinear model responses" width="1400" height="833" loading="lazy"></a><figcaption>Linear against nonlinear model at an equilibrium: PV voltage and inductor current settle to the same point.</figcaption></figure></div>
+<p>We then compared feedback linearisation with state feedback plus integral action from many starting points. Both reached the same equilibrium, near 1,000 V on the PV side and 5,000 A in the inductor. Feedback linearisation got there faster but overshot slightly in current and depends on an exact model; state feedback with integral action was smoother and more robust to model errors. For a real PV system, where the model is never exact, we judged the second the safer choice.</p>
+<div class="fig-pair"><figure><a class="zoom" href="../assets/img/htw/phase-portrait-fbcl.png" title="Open full size"><img src="../assets/img/htw/phase-portrait-fbcl.png" alt="Phase portrait with feedback linearisation" width="840" height="630" loading="lazy"></a><figcaption>Phase portrait with feedback linearisation: fast convergence from every starting point.</figcaption></figure><figure><a class="zoom" href="../assets/img/htw/phase-portrait-lmi.png" title="Open full size"><img src="../assets/img/htw/phase-portrait-lmi.png" alt="Phase portrait with state feedback" width="840" height="630" loading="lazy"></a><figcaption>Phase portrait with state feedback and integral action (gains from an LMI design): smoother paths.</figcaption></figure></div>
+
+<h2>Electric vehicle drive and cruise control</h2>
+<p>In Control Design of Vehicle Systems I built a full electric vehicle model in Simulink: longitudinal vehicle dynamics, a PMSM traction motor under field-oriented control, and adaptive cruise control. I designed and compared PI, model predictive and anti-windup controllers for speed and torque. For the model predictive controller I also worked with a data-driven model built from input and output data.</p>
+
+<h2>Active harmonic filter lab</h2>
+<p>In the Smart Grid and Control lab (Prof. Dr.-Ing. Stephan Krämer) our group worked on a 400 V test bench in which a controlled rectifier driving a machine set distorts the supply current, with a GRIDCON ACF active filter connected alongside it. We simulated the circuit in LTspice first, then measured three operating points with a Fluke 435 power quality analyser. Current THD reached 71.5% at 10 A excitation and 400 rpm, dominated by the 5th, 7th and 11th harmonics.</p>
+<figure><a class="zoom" href="../assets/img/htw/active-filter-setup.png" title="Open full size"><img src="../assets/img/htw/active-filter-setup.png" alt="Single-line diagram of the active filter test bench" width="826" height="757" loading="lazy" style="max-width:520px"></a><figcaption>Test bench: 400 V supply, rectifier bridge (B6U) and machine set as the distorting load, and the active filter (ACF).</figcaption></figure>
+<p>With the filter running, the grid-side current fell from 10 A to 3.2 A and its harmonic current to 1.2 A, while the load still drew about 11 A. The filter now supplied the harmonic and reactive current, so the grid only had to supply the active part.</p>
+<div class="fig-pair"><figure class="photo"><a class="zoom" href="../assets/img/htw/acf-off.jpg" title="Open full size"><img src="../assets/img/htw/acf-off.jpg" alt="Active filter panel with the filter off" width="1162" height="724" loading="lazy"></a><figcaption>Filter panel before switching on: grid-side current 10.0 A.</figcaption></figure><figure class="photo"><a class="zoom" href="../assets/img/htw/acf-on.jpg" title="Open full size"><img src="../assets/img/htw/acf-on.jpg" alt="Active filter panel with the filter on" width="738" height="414" loading="lazy"></a><figcaption>Filter running: grid-side current 3.2 A, harmonic current 1.2 A.</figcaption></figure></div>
+
+<nav class="pager" aria-label="More projects"><a href="supercapacitor-smoothing.html">Previous: Supercapacitor storage for smoothing wind turbine power</a><a href="pmsg-wind-turbine.html">Next: Modelling and control of a PMSG-based Type 4 wind turbine</a></nav>
+    </article>
+  </main>
+
+  <footer class="site wrap">
+    <p>© 2026 Rasheed Babatunde Aiyedun. Last updated December 2026.</p>
+    <p><a href="mailto:rbaiyedun@gmail.com">rbaiyedun@gmail.com</a> &nbsp; <a href="https://www.linkedin.com/in/rasheedaiyedun/">LinkedIn</a> &nbsp; <a href="https://github.com/aiyedun">GitHub</a></p>
+  </footer>
+</body>
+</html>

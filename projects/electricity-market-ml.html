@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Analysing the Spanish electricity market with machine learning | Rasheed Babatunde Aiyedun</title>
+  <meta name="claude:search" content="Personal portfolio website of a power systems and control engineer, with pages for research, projects with figures from reports and simulations, publications, experience and contact. Light layout with condensed headings and a dark oscilloscope-style illustration on the home page. Also known as an academic homepage or online CV.">
+  <meta name="description" content="Day-ahead price forecasting (R² 0.882), price-regime clustering and PCA from 87 to 43 components.">
+  <meta name="author" content="Rasheed Babatunde Aiyedun">
+  <link rel="canonical" href="https://aiyedun.github.io/projects/electricity-market-ml.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Analysing the Spanish electricity market with machine learning | Rasheed Babatunde Aiyedun">
+  <meta property="og:description" content="Day-ahead price forecasting (R² 0.882), price-regime clustering and PCA from 87 to 43 components.">
+  <meta property="og:url" content="https://aiyedun.github.io/projects/electricity-market-ml.html">
+  <meta property="og:image" content="https://aiyedun.github.io/assets/img/portrait.jpg">
+  <meta name="theme-color" content="#0F1E30">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/barlow-semi-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="home" href="../index.html">R. B. Aiyedun</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="../index.html">Home</a></li><li><a href="../about.html">About</a></li><li><a href="../research.html">Research</a></li><li><a href="../projects.html" aria-current="page">Projects</a></li><li><a href="../publications.html">Publications</a></li><li><a href="../experience.html">Experience</a></li><li><a href="../contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="page">
+    <header class="project-head wrap">
+      <p class="crumbs"><a href="../projects.html">Projects</a> / Machine learning for energy systems</p>
+      <h1>Analysing the Spanish electricity market with machine learning</h1>
+      <p class="lede">Day-ahead price forecasting (R² 0.882), price-regime clustering and PCA from 87 to 43 components.</p>
+    </header>
+    <article class="wrap prose">
+
+<dl class="facts"><dt>Context</dt><dd>Data Science for Electrical Energy Systems course at UPC Barcelona, lecturer Dr. Sara Barja Martínez</dd><dt>When</dt><dd>September 2025 to January 2026</dd><dt>My role</dt><dd>Group project of four students</dd><dt>Data</dt><dd>Market, demand and generation data from ESIOS (Red Eléctrica), weather from the Open-Meteo API, gas prices and calendar features</dd><dt>Tools</dt><dd>Python, pandas, scikit-learn, Plotly</dd></dl>
+<h2>Background</h2>
+<p>Spain's day-ahead price can fall close to zero at midday on a sunny day and climb above 100 €/MWh in the evening. Demand, renewable output, gas prices and the calendar all play a part. The project had four tasks: explore the data, forecast the price, find typical daily price patterns, and test whether a much smaller set of inputs can forecast just as well.</p>
+
+<h2>Forecasting the price</h2>
+<p>We compared five algorithms with cross-validation: AdaBoost, support vector regression, linear regression, random forest and a multilayer perceptron. Linear regression gave the best and most consistent R². A second version with more engineered lag features (v1) did slightly worse on the test set, R² 0.8386 against 0.8444, so we kept the simpler model.</p>
+<figure><a class="zoom" href="../assets/img/market/model-r2.png" title="Open full size"><img src="../assets/img/market/model-r2.png" alt="Box plots of R² for five algorithms" width="916" height="716" loading="lazy" style="max-width:640px"></a><figcaption>Cross-validated R² of the five candidate algorithms for the baseline feature set.</figcaption></figure>
+<figure><a class="zoom" href="../assets/img/market/true-vs-predicted.png" title="Open full size"><img src="../assets/img/market/true-vs-predicted.png" alt="Actual and predicted electricity price for August 2025" width="758" height="192" loading="lazy"></a><figcaption>August 2025: actual Spanish day-ahead price (blue) and model prediction (red).</figcaption></figure>
+
+<h2>Typical price days</h2>
+<p>Hierarchical clustering and K-Means both found three kinds of day: high, medium and low price. All three share the same shape, a small morning peak around 6 to 7 am, a valley around noon when solar output is high, and the day's highest price around 7 pm. High-price days have the highest demand; the low-price group holds most of the holidays.</p>
+<div class="fig-pair"><figure><a class="zoom" href="../assets/img/market/cluster-profiles.png" title="Open full size"><img src="../assets/img/market/cluster-profiles.png" alt="Daily price profiles for three clusters" width="914" height="479" loading="lazy"></a><figcaption>Average daily price profile of each K-Means cluster.</figcaption></figure><figure><a class="zoom" href="../assets/img/market/price-solar-clusters.png" title="Open full size"><img src="../assets/img/market/price-solar-clusters.png" alt="Scatter plot of price against solar generation" width="1400" height="887" loading="lazy"></a><figcaption>Days clustered by mean price and solar generation.</figcaption></figure></div>
+
+<h2>Fewer inputs</h2>
+<p>Principal component analysis reduced 87 input features to 43 components. On the test set the full model reached R² 0.882 and RMSE 14.57 €/MWh; the reduced model kept R² at 0.847 with RMSE 16.62 €/MWh, using less than half the inputs.</p>
+<p><a href="https://drive.google.com/drive/folders/1u-1s0BMTk_RsrpfgDeFF09OXWSiQGldi">Project files</a></p>
+
+<nav class="pager" aria-label="More projects"><a href="smart-grid-catalonia.html">Previous: Upgrading a weak 110 kV network in Catalonia</a><a href="capacity-expansion.html">Next: Least-cost renewable capacity expansion for Tarragona</a></nav>
+    </article>
+  </main>
+
+  <footer class="site wrap">
+    <p>© 2026 Rasheed Babatunde Aiyedun. Last updated December 2026.</p>
+    <p><a href="mailto:rbaiyedun@gmail.com">rbaiyedun@gmail.com</a> &nbsp; <a href="https://www.linkedin.com/in/rasheedaiyedun/">LinkedIn</a> &nbsp; <a href="https://github.com/aiyedun">GitHub</a></p>
+  </footer>
+</body>
+</html>

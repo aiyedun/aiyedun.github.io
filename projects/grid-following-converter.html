@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Modelling and control of a grid-following voltage source converter | Rasheed Babatunde Aiyedun</title>
+  <meta name="claude:search" content="Personal portfolio website of a power systems and control engineer, with pages for research, projects with figures from reports and simulations, publications, experience and contact. Light layout with condensed headings and a dark oscilloscope-style illustration on the home page. Also known as an academic homepage or online CV.">
+  <meta name="description" content="A 5 MVA converter that stays stable down to a short-circuit ratio of 1 after retuning.">
+  <meta name="author" content="Rasheed Babatunde Aiyedun">
+  <link rel="canonical" href="https://aiyedun.github.io/projects/grid-following-converter.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Modelling and control of a grid-following voltage source converter | Rasheed Babatunde Aiyedun">
+  <meta property="og:description" content="A 5 MVA converter that stays stable down to a short-circuit ratio of 1 after retuning.">
+  <meta property="og:url" content="https://aiyedun.github.io/projects/grid-following-converter.html">
+  <meta property="og:image" content="https://aiyedun.github.io/assets/img/portrait.jpg">
+  <meta name="theme-color" content="#0F1E30">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/barlow-semi-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="home" href="../index.html">R. B. Aiyedun</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="../index.html">Home</a></li><li><a href="../about.html">About</a></li><li><a href="../research.html">Research</a></li><li><a href="../projects.html" aria-current="page">Projects</a></li><li><a href="../publications.html">Publications</a></li><li><a href="../experience.html">Experience</a></li><li><a href="../contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="page">
+    <header class="project-head wrap">
+      <p class="crumbs"><a href="../projects.html">Projects</a> / Converter control and grid stability</p>
+      <h1>Modelling and control of a grid-following voltage source converter</h1>
+      <p class="lede">A 5 MVA converter that stays stable down to a short-circuit ratio of 1 after retuning.</p>
+    </header>
+    <article class="wrap prose">
+
+<dl class="facts"><dt>Context</dt><dd>Course project at UPC Barcelona, part of the Erasmus Mundus DREAM master's</dd><dt>When</dt><dd>September 2025 to January 2026</dd><dt>My role</dt><dd>Individual project. Supervised by Dr. Marc Cheah Mañé, CITCEA-UPC</dd><dt>System</dt><dd>Two-level voltage source converter, 5 MVA, 690 V, 50 Hz, connected to the grid through an RL filter</dd><dt>Tools</dt><dd>MATLAB/Simulink</dd></dl>
+<h2>Background</h2>
+<p>Wind turbines, solar plants and batteries connect to the grid through voltage source converters. In grid-following mode the converter locks onto the grid voltage with a phase-locked loop (PLL) and injects the current it is told to. That works well on a strong grid. On a weak grid, where the impedance between the converter and the rest of the system is high, the converter's own current moves the voltage it is trying to follow, and the control loops start to work against each other.</p>
+<p>Grid strength is measured by the short-circuit ratio (SCR): the short-circuit power at the connection point divided by the converter's rating. I wanted to see where my controller breaks as the SCR falls, and what it takes to make it stable again.</p>
+<figure><a class="zoom" href="../assets/img/vsc/system.png" title="Open full size"><img src="../assets/img/vsc/system.png" alt="Schematic of a DC source, converter and three-phase grid" width="860" height="313" loading="lazy"></a><figcaption>The system studied: a DC source feeding a two-level converter, connected to the grid through an RL filter.</figcaption></figure>
+
+<h2>What I built</h2>
+<p>I modelled the converter as an averaged two-level bridge with a DC link and built the standard cascade control around it:</p>
+<ul>
+<li>a synchronous reference frame PLL to track the grid angle and frequency</li>
+<li>Park transforms into the rotating dq frame</li>
+<li>inner dq current loops with PI controllers, decoupling and voltage feed-forward</li>
+<li>an outer loop that sets the current references, either by regulating the DC-link voltage (Case A) or through a cascaded PI power controller (Case B)</li>
+</ul>
+<p>I tuned the current loops analytically with internal model control, so each loop behaves like a first-order system with a chosen time constant, and kept the outer loops much slower than the inner ones.</p>
+<figure><a class="zoom" href="../assets/img/vsc/control-scheme.png" title="Open full size"><img src="../assets/img/vsc/control-scheme.png" alt="Block diagram of the converter control scheme" width="1133" height="744" loading="lazy"></a><figcaption>The control scheme: PLL and Park transform feed the current loop; the reference computation sets the current references from the DC-link voltage or the power set points.</figcaption></figure>
+
+<h2>Tests and results</h2>
+<p>I ran the controller through reference steps, a sudden jump in grid phase, DC-side disturbances, a reversal of power flow, a comparison of Case A and Case B, and a sweep of grid strength from SCR 10 down to SCR 1.</p>
+<ul>
+<li>Current and power followed their references as clean first-order responses, with a clear speed difference between the inner and outer loops.</li>
+<li>After a grid phase jump the PLL locked on again within a few cycles and the system stayed stable.</li>
+<li>The DC-link voltage stayed inside its ±10% band during DC-side disturbances and when power flow reversed.</li>
+<li>Case A tracked faster; Case B converged more smoothly but more slowly.</li>
+</ul>
+<div class="fig-pair fig-trio"><figure><a class="zoom" href="../assets/img/vsc/phasejump-current.png" title="Open full size"><img src="../assets/img/vsc/phasejump-current.png" alt="Current response to a grid phase jump" width="651" height="491" loading="lazy"></a><figcaption>Phase jump at 0.5 s: dq current references and measurements.</figcaption></figure><figure><a class="zoom" href="../assets/img/vsc/phasejump-power.png" title="Open full size"><img src="../assets/img/vsc/phasejump-power.png" alt="Power response to a grid phase jump" width="650" height="493" loading="lazy"></a><figcaption>Active and reactive power through the same event.</figcaption></figure><figure><a class="zoom" href="../assets/img/vsc/phasejump-frequency.png" title="Open full size"><img src="../assets/img/vsc/phasejump-frequency.png" alt="PLL frequency response to a phase jump" width="648" height="492" loading="lazy"></a><figcaption>PLL frequency estimate: a short spike, then back to 50 Hz.</figcaption></figure></div>
+<h3>Weakening the grid</h3>
+<p>At SCR 10, 5 and 3 the converter stayed stable, with responses only slightly slower as the grid weakened. At SCR 1 the baseline tuning failed: the AC current oscillated with growing amplitude, reaching about ±8,000 A, and the connection-point voltage collapsed.</p>
+<p>Two changes brought it back. I retuned the current loop using the total inductance the converter actually sees, the filter plus the grid (L<sub>eq</sub> = L<sub>c</sub> + L<sub>g</sub>), and slowed the outer power loop by a factor of five (τ<sub>p</sub> = 500 τ<sub>c</sub>). The converter was stable again, but only with its active-power reference cut to about half of nominal.</p>
+<div class="fig-pair"><figure><a class="zoom" href="../assets/img/vsc/scr10-current.png" title="Open full size"><img src="../assets/img/vsc/scr10-current.png" alt="Current response at SCR 10" width="651" height="491" loading="lazy"></a><figcaption>SCR 10: the q-axis current follows its reference cleanly.</figcaption></figure><figure><a class="zoom" href="../assets/img/vsc/scr1-unstable-current.png" title="Open full size"><img src="../assets/img/vsc/scr1-unstable-current.png" alt="Unstable current at SCR 1" width="650" height="491" loading="lazy"></a><figcaption>SCR 1 with the baseline tuning: growing oscillations in the three phase currents, then loss of stable operation.</figcaption></figure></div>
+<figure><a class="zoom" href="../assets/img/vsc/scr1-retuned-power.png" title="Open full size"><img src="../assets/img/vsc/scr1-retuned-power.png" alt="Stable power response at SCR 1 after retuning" width="650" height="493" loading="lazy" style="max-width:650px"></a><figcaption>SCR 1 after retuning: stable, with the active-power reference derated to about 50% of nominal.</figcaption></figure>
+
+<h2>What I took from it</h2>
+<p>On a very weak grid, retuning buys stability by giving up speed and power. That trade-off is the reason grid-forming control gets so much attention, and the reason I am now rebuilding a converter in grid-forming mode myself (see <a href="../research.html#now">current work</a>).</p>
+<p>The report lists what I would add next: an explicit current-limiting and anti-windup layer, lower PLL bandwidth or virtual impedance to reduce PLL and grid interaction at very low SCR, and wider tests with voltage dips and frequency ramps.</p>
+<p><a href="https://drive.google.com/drive/folders/1yUGy8rA_TQCKdyeA6VTeV5kaJSatC7H-">Project files</a></p>
+
+<nav class="pager" aria-label="More projects"><a href="household-demand-forecasting.html">Previous: Household electricity demand forecasting with dynamic tariff signals</a><a href="smart-grid-catalonia.html">Next: Upgrading a weak 110 kV network in Catalonia</a></nav>
+    </article>
+  </main>
+
+  <footer class="site wrap">
+    <p>© 2026 Rasheed Babatunde Aiyedun. Last updated December 2026.</p>
+    <p><a href="mailto:rbaiyedun@gmail.com">rbaiyedun@gmail.com</a> &nbsp; <a href="https://www.linkedin.com/in/rasheedaiyedun/">LinkedIn</a> &nbsp; <a href="https://github.com/aiyedun">GitHub</a></p>
+  </footer>
+</body>
+</html>

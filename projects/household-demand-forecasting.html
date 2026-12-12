@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Household electricity demand forecasting with dynamic tariff signals | Rasheed Babatunde Aiyedun</title>
+  <meta name="claude:search" content="Personal portfolio website of a power systems and control engineer, with pages for research, projects with figures from reports and simulations, publications, experience and contact. Light layout with condensed headings and a dark oscilloscope-style illustration on the home page. Also known as an academic homepage or online CV.">
+  <meta name="description" content="Which households respond to dynamic prices, and how to forecast a new customer with no metering history at all.">
+  <meta name="author" content="Rasheed Babatunde Aiyedun">
+  <link rel="canonical" href="https://aiyedun.github.io/projects/household-demand-forecasting.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Household electricity demand forecasting with dynamic tariff signals | Rasheed Babatunde Aiyedun">
+  <meta property="og:description" content="Which households respond to dynamic prices, and how to forecast a new customer with no metering history at all.">
+  <meta property="og:url" content="https://aiyedun.github.io/projects/household-demand-forecasting.html">
+  <meta property="og:image" content="https://aiyedun.github.io/assets/img/portrait.jpg">
+  <meta name="theme-color" content="#0F1E30">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/barlow-semi-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="home" href="../index.html">R. B. Aiyedun</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="../index.html">Home</a></li><li><a href="../about.html">About</a></li><li><a href="../research.html">Research</a></li><li><a href="../projects.html" aria-current="page">Projects</a></li><li><a href="../publications.html">Publications</a></li><li><a href="../experience.html">Experience</a></li><li><a href="../contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="page">
+    <header class="project-head wrap">
+      <p class="crumbs"><a href="../projects.html">Projects</a> / Machine learning for energy systems</p>
+      <h1>Household electricity demand forecasting with dynamic tariff signals</h1>
+      <p class="lede">Which households respond to dynamic prices, and how to forecast a new customer with no metering history at all.</p>
+    </header>
+    <article class="wrap prose">
+
+<dl class="facts"><dt>Context</dt><dd>Master's thesis at Fraunhofer ISE, Freiburg, inside the FAME4ME project of SmartLivingNEXT, a German federally funded research programme</dd><dt>When</dt><dd>March to August 2026</dd><dt>My role</dt><dd>Individual project. Supervised by Prof. Marc Cheah Mañé (UPC), with Lina Ganter Næss and Dr. Verena Fluri at Fraunhofer ISE</dd><dt>Data</dt><dd>61 households in Schweinfurt, Germany, metered every 15 minutes under static, dynamic and partly dynamic tariffs</dd><dt>Tools</dt><dd>Python, pandas, scikit-learn, XGBoost, TensorFlow and Keras</dd><dt>Outcome</dt><dd>Thesis graded 9.5/10. A journal article based on it is in internal review at Fraunhofer ISE, for submission to Applied Energy</dd></dl>
+<h2>Background</h2>
+<p>A dynamic tariff passes changes in the wholesale price on to the household, often in 15-minute steps. Many EU suppliers now have to offer these tariffs to customers with smart meters. That creates two problems for a supplier. Households that react to prices become harder to forecast, and a new customer arrives with no consumption history, so a forecasting model has nothing of its own to learn from. Today such a customer is usually covered by a standard load profile, a fixed shape that ignores prices.</p>
+<p>My thesis asked two questions. Which households actually change their consumption when prices move, and what makes them do it? And can we forecast a household's demand before we have any of its data?</p>
+<figure><a class="zoom" href="../assets/img/thesis/pipeline.png" title="Open full size"><img src="../assets/img/thesis/pipeline.png" alt="Flow chart of the nine steps in the thesis pipeline" width="1000" height="1353" loading="lazy" style="max-width:560px"></a><figcaption>The two-stage pipeline: data cleaning and exploration, then unsupervised segmentation, then cold-start forecasting.</figcaption></figure>
+
+<h2>Stage 1: who responds to prices</h2>
+<p>I built features describing each household's load, its exposure to dynamic prices and the flexible devices it owns. K-Means with two clusters split the 61 households into 23 price-responsive and 38 non-responsive households. Agglomerative clustering, run separately, put 58 of the 61 households in the same groups, a 95% agreement.</p>
+<div class="fig-pair"><figure><a class="zoom" href="../assets/img/thesis/silhouette.png" title="Open full size"><img src="../assets/img/thesis/silhouette.png" alt="Silhouette score against number of clusters" width="622" height="462" loading="lazy"></a><figcaption>Silhouette score for 2 to 7 clusters. Two clusters separate the households most clearly.</figcaption></figure><figure><a class="zoom" href="../assets/img/thesis/tariff-clusters.png" title="Open full size"><img src="../assets/img/thesis/tariff-clusters.png" alt="Bar chart of responsive and non-responsive households per cluster" width="609" height="462" loading="lazy"></a><figcaption>Response types in the two tariff-response clusters. All 32 households in cluster 0 are non-responsive; 23 of the 29 in cluster 1 respond to prices.</figcaption></figure></div>
+<p>To find out what drives the response, I clustered the households three more times, each time on one family of features alone, and compared each result with the response labels. Tariff features matched the labels for about 90% of households, load behaviour for 77% and technology ownership for 67%. Owning flexible devices matters less than whether the tariff gives the household a reason to use them.</p>
+<p>The responsive group uses more electricity (0.641 kWh against 0.410 kWh per 15-minute interval), has more variable loads, and stays almost permanently on highly dynamic tariffs: its mean dynamic share is 0.957, against 0.578 for the non-responsive group.</p>
+<figure><a class="zoom" href="../assets/img/thesis/responsive-load.png" title="Open full size"><img src="../assets/img/thesis/responsive-load.png" alt="Time series of household consumption" width="800" height="359" loading="lazy"></a><figcaption>Consumption of the representative responsive household from July 2025 to March 2026. Demand rises sharply in winter, so the forecasting work uses the winter months, October to February.</figcaption></figure>
+
+<h2>Stage 2: forecasting without the household's own data</h2>
+<p>For each group I chose one representative household with a scoring framework I designed, then hid its entire history from the models. They only saw the summed load of the other households in its group (the peer-group signal), the day-ahead price, the household's tariff, weather and household attributes. That is the situation a supplier faces on day one with a new customer.</p>
+<figure><a class="zoom" href="../assets/img/thesis/cold-start-framework.png" title="Open full size"><img src="../assets/img/thesis/cold-start-framework.png" alt="Diagram of the cold-start forecasting framework" width="1400" height="875" loading="lazy"></a><figcaption>Cold-start framework for one group: the target household's own load is never an input, only the reference panel of its peers and contextual features.</figcaption></figure>
+<p>I compared seven models: ARIMAX, Random Forest, XGBoost, an LSTM, and three LSTM variants with feature gating (FG-LSTM), temporal attention (LSTM-TA) or both (FG-LSTM-TA).</p>
+<figure><a class="zoom" href="../assets/img/thesis/model-comparison.png" title="Open full size"><img src="../assets/img/thesis/model-comparison.png" alt="Bar charts comparing seven forecasting models" width="1390" height="460" loading="lazy"></a><figcaption>Test-set RMSE and MAE of the seven models for the responsive household. The plain LSTM is best, with RMSE 0.2288 kWh.</figcaption></figure>
+<p>For the responsive household the LSTM was best, with RMSE 0.2288 kWh on the test set. Loaded from disk without refitting and run on a final week it had never seen (22 to 28 February 2026), it reached RMSE 0.2006 kWh and MAE 0.1356 kWh. For the non-responsive household XGBoost was best: RMSE 0.1207 kWh on the test set and 0.0877 kWh on the unseen week. Spearman correlations of 0.260 and 0.444 between the peer-group signal and each target household confirm that peers carry real information about a household they have never seen.</p>
+<figure><a class="zoom" href="../assets/img/thesis/holdout-responsive.png" title="Open full size"><img src="../assets/img/thesis/holdout-responsive.png" alt="Actual and forecast load for one week" width="1400" height="412" loading="lazy"></a><figcaption>Hold-out week, responsive household: actual load in blue, LSTM forecast in red. The model catches the timing of the daily peaks without ever seeing this household's history.</figcaption></figure>
+<figure><a class="zoom" href="../assets/img/thesis/holdout-nonresponsive.png" title="Open full size"><img src="../assets/img/thesis/holdout-nonresponsive.png" alt="Actual and forecast load for the non-responsive household" width="1400" height="438" loading="lazy"></a><figcaption>Hold-out week, non-responsive household: XGBoost forecast against actual load, RMSE 0.0877 kWh.</figcaption></figure>
+
+<h2>What it means</h2>
+<p>A supplier can give a new customer a usable short-term forecast from the first day, based on households like them, in place of a standard load profile. The same pipeline supports onboarding, tariff recommendations and an early estimate of forecasting risk in billing and portfolio management.</p>
+<p>The question I would like to take further is how quickly a forecaster should move from peer signals to the household's own data as it builds up, and how the same idea carries over to other assets with no history, such as a new building or a newly electrified fleet.</p>
+<p><a href="https://drive.google.com/drive/folders/153ssgKyGEWTxLdzpfJcagihuWRxflV2y">Read the full thesis</a></p>
+
+<nav class="pager" aria-label="More projects"><span></span><a href="grid-following-converter.html">Next: Modelling and control of a grid-following voltage source converter</a></nav>
+    </article>
+  </main>
+
+  <footer class="site wrap">
+    <p>© 2026 Rasheed Babatunde Aiyedun. Last updated December 2026.</p>
+    <p><a href="mailto:rbaiyedun@gmail.com">rbaiyedun@gmail.com</a> &nbsp; <a href="https://www.linkedin.com/in/rasheedaiyedun/">LinkedIn</a> &nbsp; <a href="https://github.com/aiyedun">GitHub</a></p>
+  </footer>
+</body>
+</html>
