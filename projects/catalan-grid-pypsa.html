@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Catalan grid study in PyPSA, with lessons from the Iberian blackout | Rasheed Babatunde Aiyedun</title>
+  <meta name="claude:search" content="Personal portfolio website of a power systems and control engineer, with pages for research, projects with figures from reports and simulations, publications, experience and contact. Light layout with condensed headings and a dark oscilloscope-style illustration on the home page. Also known as an academic homepage or online CV.">
+  <meta name="description" content="My PandaPower grid study rebuilt in PyPSA and matched bus by bus, a least-cost plan chosen by the solver, and two ENTSO-E recommendations after the 28 April 2025 blackout tested on it.">
+  <meta name="author" content="Rasheed Babatunde Aiyedun">
+  <link rel="canonical" href="https://aiyedun.github.io/projects/catalan-grid-pypsa.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="The Catalan grid study in PyPSA, with lessons from the Iberian blackout | Rasheed Babatunde Aiyedun">
+  <meta property="og:description" content="My PandaPower grid study rebuilt in PyPSA and matched bus by bus, a least-cost plan chosen by the solver, and two ENTSO-E recommendations after the 28 April 2025 blackout tested on it.">
+  <meta property="og:url" content="https://aiyedun.github.io/projects/catalan-grid-pypsa.html">
+  <meta property="og:image" content="https://aiyedun.github.io/assets/img/portrait.jpg">
+  <meta name="theme-color" content="#0F1E30">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/barlow-semi-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="home" href="../index.html">R. B. Aiyedun</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="../index.html">Home</a></li><li><a href="../about.html">About</a></li><li><a href="../research.html">Research</a></li><li><a href="../projects.html" aria-current="page">Projects</a></li><li><a href="../publications.html">Publications</a></li><li><a href="../experience.html">Experience</a></li><li><a href="../contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="page">
+    <header class="project-head wrap">
+      <p class="crumbs"><a href="../projects.html">Projects</a> / Power system modelling and optimisation</p>
+      <h1>The Catalan grid study in PyPSA, with lessons from the Iberian blackout</h1>
+      <p class="lede">My PandaPower grid study rebuilt in PyPSA and matched bus by bus, a least-cost plan chosen by the solver, and two ENTSO-E recommendations after the 28 April 2025 blackout tested on it.</p>
+    </header>
+    <article class="wrap prose">
+
+<dl class="facts"><dt>Context</dt><dd>Follow-up to my <a href='smart-grid-catalonia.html'>UPC smart grid project</a>, done after the master's to learn PyPSA and to test what the 28 April 2025 blackout teaches about voltage control and restoration</dd><dt>When</dt><dd>December 2026</dd><dt>Tools</dt><dd>Python, PyPSA 1.2 with the HiGHS solver, PandaPower 3.5</dd><dt>Data</dt><dd>The same network and Red Eléctrica profiles (7 February 2025) as the original project; costs from IRENA, UIC and PyPSA technology-data 2025</dd><dt>Output</dt><dd>A Jupyter notebook with comments in every section, 11 figures and 11 results tables, available on request</dd></dl>
+<h2>Why I rebuilt it</h2>
+<p>PandaPower answers one question well: is this grid within its limits in this hour? In the original project I used it to diagnose the network and then designed every upgrade by hand. PyPSA asks a different question: what should be built, and how should it run, at the lowest cost? I rebuilt the study in PyPSA for three reasons: to check that both tools give the same answers on the same network, to let an optimiser choose the upgrades instead of me, and to use the network for two case studies based on the ENTSO-E reports on the Iberian blackout.</p>
+
+<h2>Part 1: the same study in both tools</h2>
+<p>I converted each PandaPower element, buses, lines, transformers, loads, the nuclear unit and the external grid, into its PyPSA equivalent and ran the 24-hour AC power flow for all five cases of the original project: the base case, the N-1 lines of Phase 1, and the renewables, storage with HVDC, and demand response options. The two tools agree to within 1.3 × 10<sup>-9</sup> p.u. on every bus voltage, in every hour of every case, and PyPSA reproduces the annual costs of the original notebook: €62.43M for the base case, €59.29M after Phase 1 and €23.57M with renewables.</p>
+<figure><a class="zoom" href="../assets/img/pypsa/01_validation_parity.png" title="Open full size"><img src="../assets/img/pypsa/01_validation_parity.png" alt="Parity plots of bus voltages and line loadings from PyPSA and PandaPower" width="1800" height="709" loading="lazy"></a><figcaption>PyPSA against PandaPower for every bus voltage (left) and every line loading (right), in every hour of all five cases. All points lie on the diagonal.</figcaption></figure>
+<p>Porting the model line by line also caught two things in the original study. Two of the four renewable plants written into the code, Agramunt solar and El Perellos wind, were never connected by a line, so only Falset solar and Conesa wind produced power, which matches the results we reported. And the Tàrrega transformer stays above 100% loading in every one of the hand-designed solutions.</p>
+<figure><a class="zoom" href="../assets/img/pypsa/02_part1_cases_compared.png" title="Open full size"><img src="../assets/img/pypsa/02_part1_cases_compared.png" alt="Lowest voltage, transformer loading and imports for the five cases" width="1800" height="488" loading="lazy"></a><figcaption>The five cases run in PyPSA: lowest bus voltage, Tàrrega transformer loading and import from the external grid over the day. The transformer stays above 100% for much of the day in every case.</figcaption></figure>
+<figure><a class="zoom" href="../assets/img/pypsa/03_network_maps.png" title="Open full size"><img src="../assets/img/pypsa/03_network_maps.png" alt="Maps of the base network, Phase 1 and the renewables option" width="1800" height="379" loading="lazy"></a><figcaption>The network in PyPSA, drawn from the bus coordinates of the original model: the base network, the N-1 lines added in Phase 1 (red), and the renewables option, where only Falset and Conesa are connected.</figcaption></figure>
+
+<h2>Part 2: letting PyPSA choose the upgrades</h2>
+<p>Starting from the Phase 1 grid, I gave PyPSA the options, solar, wind and battery capacity at the candidate sites, new connection lines and transformer upgrades, with the same targets as the original project: lines loaded to at most 80%, the same valley, flat and peak import tariff, and the same penalty for unserved energy. The optimisation is linear, so it cannot see voltages; I checked its plan with an AC power flow and tightened the transformer limit until the AC check passed.</p>
+<p>PyPSA builds all four renewable sites up to their land limits, 216 MW of solar and 62 MW of wind, so land, not cost, limits renewables here. It builds no battery, because buying at €45/MWh and selling at €90/MWh does not repay a battery's annual cost. And it upgrades the Tàrrega transformer from 160 MVA to about 217 MVA, the bottleneck none of the hand-made solutions removed. With investment counted, the plan costs about €11.4M a year, against €33.8M for the renewables option and €89.5M for storage with HVDC.</p>
+<div class="fig-pair"><figure><a class="zoom" href="../assets/img/pypsa/04b_part2_plan_network.png" title="Open full size"><img src="../assets/img/pypsa/04b_part2_plan_network.png" alt="Network map of the least-cost plan" width="1276" height="898" loading="lazy"></a><figcaption>PyPSA's plan: the connection lines it builds (red) and the solar and wind capacity at each site.</figcaption></figure><figure><a class="zoom" href="../assets/img/pypsa/05_part2_annual_cost_comparison.png" title="Open full size"><img src="../assets/img/pypsa/05_part2_annual_cost_comparison.png" alt="Bar chart of annual cost for each solution" width="1580" height="740" loading="lazy"></a><figcaption>Annual cost with investment included. A negative import cost means the area exports on balance.</figcaption></figure></div>
+<figure><a class="zoom" href="../assets/img/pypsa/04_part2_prices_and_dispatch.png" title="Open full size"><img src="../assets/img/pypsa/04_part2_prices_and_dispatch.png" alt="Locational prices and optimal dispatch over 24 hours" width="1800" height="516" loading="lazy"></a><figcaption>Left: the price of electricity at each bus in each hour. It follows the import tariff, except in the few cells where a connection line is congested. Right: the optimal dispatch; bars below zero are exports.</figcaption></figure>
+
+<h2>Part 3: lessons from the 28 April 2025 blackout</h2>
+<p>At 12:33 on 28 April 2025, the power systems of continental Spain and Portugal went dark. ENTSO-E's expert panel found no single cause: a combination of oscillations, gaps in voltage and reactive power control and generator disconnections led to a rapid voltage rise and a cascade of trips. Its final report, published on 20 March 2026, puts voltage control at the centre of its recommendations. I tested two of those solution paths on the PyPSA plan from Part 2.</p>
+<h3>Case A: voltage control instead of a fixed power factor</h3>
+<p>Before the blackout, renewable plants in Spain ran at a fixed power factor and took no part in voltage control. I ran the plan hour by hour with the four renewable plants at a fixed power factor of 0.98, and again with them controlling voltage within their reactive power capability. On a normal day, voltage control lifts the lowest voltage from 0.879 p.u. to 0.927 p.u., with no hour below 0.90 p.u. and no new equipment. That fixes the undervoltage at Tàrrega that none of the original solutions fixed.</p>
+<p>I then dropped solar output by 40% in one step at a 28 April-like noon. Under a fixed power factor, bus voltages jump by up to 3.98%; with the plants in voltage control the largest jump is 1.38%.</p>
+<figure><a class="zoom" href="../assets/img/pypsa/06_part3A1_voltage_control_day.png" title="Open full size"><img src="../assets/img/pypsa/06_part3A1_voltage_control_day.png" alt="Tarrega 20 kV voltage and reactive import for each strategy" width="1800" height="560" loading="lazy"></a><figcaption>Left: the Tàrrega 20 kV bus voltage over the day under each reactive power strategy. With a fixed power factor it falls below 0.90 p.u. for several hours; with voltage control it stays above 0.92 p.u. Right: reactive power drawn from the external grid, which voltage control also reduces.</figcaption></figure>
+<figure><a class="zoom" href="../assets/img/pypsa/07_part3A2_voltage_step_after_solar_drop.png" title="Open full size"><img src="../assets/img/pypsa/07_part3A2_voltage_step_after_solar_drop.png" alt="Voltage step at each bus after a solar drop" width="1800" height="577" loading="lazy"></a><figcaption>Voltage step at each bus after a sudden 40% drop in solar output. Buses with no green bar are held at 1.00 p.u. by a plant in voltage control.</figcaption></figure>
+<h3>Case B: restoring part of the grid from a grid-forming battery</h3>
+<p>After a blackout, the usual path is to wait for the transmission grid to come back from the top. I modelled the alternative: a 140 MW grid-forming battery starts an island, picks up load in 20 MW blocks, and solar and wind reconnect under the operator's control, with the external grid returning after about six hours.</p>
+<p>Waiting for top-down restoration leaves about 1,165 MWh unserved in the island. The battery alone roughly halves that but runs out of energy in the evening. With solar and wind reconnected under control, unserved energy falls to about 244 MWh, because the renewables carry the afternoon and the battery is kept for the evening. If the same plants reconnect on their own at full output, the island cannot be balanced and collapses. An AC check just before the external grid returns adds a point the energy balance cannot show: the battery supplies about 123 MW and 66 Mvar, so its converter runs at about 140 MVA, right at its rating. A grid-forming battery for restoration has to be sized in MVA, for the reactive power of the loads and lines, not only in MW.</p>
+<figure><a class="zoom" href="../assets/img/pypsa/08_part3B_restoration_island.png" title="Open full size"><img src="../assets/img/pypsa/08_part3B_restoration_island.png" alt="Load restored in the island and where the power comes from" width="1800" height="543" loading="lazy"></a><figcaption>Left: load restored in the island with the battery alone and with controlled reconnection of solar and wind. Right: under controlled reconnection, solar and wind carry the afternoon while the battery's state of charge runs down towards the evening.</figcaption></figure>
+<p>The longer the transmission grid takes to return, the more a battery island with controlled reconnection saves.</p>
+<figure><a class="zoom" href="../assets/img/pypsa/09_part3B_sensitivity.png" title="Open full size"><img src="../assets/img/pypsa/09_part3B_sensitivity.png" alt="Energy not served against restoration time" width="1378" height="740" loading="lazy" style="max-width:700px"></a><figcaption>Energy not served in the island against the hours until the external grid returns, for each restoration strategy.</figcaption></figure>
+
+<h2>Limits</h2>
+<ul>
+<li>One winter day stands for the whole year, as in the original project. 7 February 2025 was windy, so annual wind output and the savings of every renewable option are overstated. PyPSA can run all 8,760 hours with the same code once a full year of profiles is loaded.</li>
+<li>Part 3 uses steady-state power flows and an energy balance. Oscillations, protection timing and frequency after each load block would need a dynamic simulation, for example of the grid-forming converter I am <a href="../research.html#now">rebuilding in Simulink</a>.</li>
+<li>This 110 kV area draws reactive power from the transmission grid, so it never reaches overvoltage itself. The cascade on 28 April happened at 400 and 220 kV; the study shows the direction and size of the voltage effects, not a replay of the event.</li>
+<li>Some inputs are my own assumptions and are marked in the notebook: the transformer upgrade cost (€25,000/MVA), the 0.98 power factor, the plants' reactive capability, the short-circuit power at Terrassa, the 20 MW load blocks and the six-hour return of the external grid.</li>
+</ul>
+
+<h2>Sources</h2>
+<ul>
+<li>ENTSO-E, <a href="https://www.entsoe.eu/publications/blackout/28-april-2025-iberian-blackout/">28 April 2025 Blackout</a>: investigation page with the factual report (3 October 2025) and the expert panel's final report (20 March 2026).</li>
+<li>ENTSO-E Expert Panel, <a href="https://eepublicdownloads.blob.core.windows.net/public-cdn-container/clean-documents/Publications/2025/iberian-blackout/Final%20Report%20on%20the%20Grid%20Incident%20in%20Spain%20and%20Portugal%20on%2028%20April%202025.pdf">Final Report on the Grid Incident in Spain and Portugal on 28 April 2025</a>, 20 March 2026.</li>
+<li>PyPSA <a href="https://docs.pypsa.org">documentation</a> and <a href="https://github.com/PyPSA/technology-data">technology-data</a>.</li>
+<li>IRENA, Renewable Power Generation Costs in 2024.</li>
+</ul>
+
+<nav class="pager" aria-label="More projects"><a href="smart-grid-catalonia.html">Previous: Upgrading a weak 110 kV network in Catalonia</a><a href="electricity-market-ml.html">Next: Analysing the Spanish electricity market with machine learning</a></nav>
+    </article>
+  </main>
+
+  <footer class="site wrap">
+    <p>© 2026 Rasheed Babatunde Aiyedun. Last updated December 2026.</p>
+    <p><a href="mailto:rbaiyedun@gmail.com">rbaiyedun@gmail.com</a> &nbsp; <a href="https://www.linkedin.com/in/rasheedaiyedun/">LinkedIn</a> &nbsp; <a href="https://github.com/aiyedun">GitHub</a></p>
+    <p>Visits are counted with GoatCounter, which uses no cookies and collects no personal data.</p>
+  </footer>
+  <script data-goatcounter="https://aiyedun-portfolio.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
