@@ -47,7 +47,7 @@
 
 <h2>What I did</h2>
 <p>I turned datasheet values into model parameters: a 20 kW generator with 18 pole pairs, rated at 211 rpm, stator resistance 0.176 Ω, dq inductance 4.48 mH, permanent magnet flux 0.92 Wb and total inertia 1.8 kg m². I then connected the aerodynamic, mechanical and electrical subsystems so the full model ran as one.</p>
-<figure><a class="zoom" href="../assets/img/pmsg/turbine-characteristics.png" title="Open full size"><img src="../assets/img/pmsg/turbine-characteristics.png" alt="Turbine power characteristics" width="393" height="331" loading="lazy" style="max-width:480px"></a><figcaption>Turbine power against rotor speed for wind speeds from 6 to 12 m/s, at zero pitch.</figcaption></figure>
+<figure><a class="zoom" href="../assets/img/pmsg/turbine-characteristics.png" title="Open full size"><img src="../assets/img/pmsg/turbine-characteristics.png" alt="Turbine power characteristics" width="393" height="331" loading="lazy" style="max-width:min(100%, 480px)"></a><figcaption>Turbine power against rotor speed for wind speeds from 6 to 12 m/s, at zero pitch.</figcaption></figure>
 
 <h2>Results</h2>
 <p>Without pitch control, the islanded turbine over-sped and over-generated in strong wind, and voltage and frequency were unstable. Pitch control improved power regulation but frequency settled slowly. Adding the DC-AC converter with dual-loop PI control held voltage and frequency at 50 Hz under varying wind and varying load, with low harmonic distortion. In grid-connected mode the system exported its surplus and stayed synchronised.</p>

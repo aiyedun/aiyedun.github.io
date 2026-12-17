@@ -46,7 +46,7 @@
 
 <h2>Forecasting the price</h2>
 <p>We compared five algorithms with cross-validation: AdaBoost, support vector regression, linear regression, random forest and a multilayer perceptron. Linear regression gave the best and most consistent R². A second version with more engineered lag features (v1) did slightly worse on the test set, R² 0.8386 against 0.8444, so we kept the simpler model.</p>
-<figure><a class="zoom" href="../assets/img/market/model-r2.png" title="Open full size"><img src="../assets/img/market/model-r2.png" alt="Box plots of R² for five algorithms" width="916" height="716" loading="lazy" style="max-width:640px"></a><figcaption>Cross-validated R² of the five candidate algorithms for the baseline feature set.</figcaption></figure>
+<figure><a class="zoom" href="../assets/img/market/model-r2.png" title="Open full size"><img src="../assets/img/market/model-r2.png" alt="Box plots of R² for five algorithms" width="916" height="716" loading="lazy" style="max-width:min(100%, 640px)"></a><figcaption>Cross-validated R² of the five candidate algorithms for the baseline feature set.</figcaption></figure>
 <figure><a class="zoom" href="../assets/img/market/true-vs-predicted.png" title="Open full size"><img src="../assets/img/market/true-vs-predicted.png" alt="Actual and predicted electricity price for August 2025" width="758" height="192" loading="lazy"></a><figcaption>August 2025: actual Spanish day-ahead price (blue) and model prediction (red).</figcaption></figure>
 
 <h2>Typical price days</h2>
@@ -57,7 +57,7 @@
 <p>Principal component analysis reduced 87 input features to 43 components. On the test set the full model reached R² 0.882 and RMSE 14.57 €/MWh; the reduced model kept R² at 0.847 with RMSE 16.62 €/MWh, using less than half the inputs.</p>
 <p><a href="https://drive.google.com/drive/folders/1u-1s0BMTk_RsrpfgDeFF09OXWSiQGldi">Project files</a></p>
 
-<nav class="pager" aria-label="More projects"><a href="catalan-grid-pypsa.html">Previous: The Catalan grid study in PyPSA, with lessons from the Iberian blackout</a><a href="capacity-expansion.html">Next: Least-cost renewable capacity expansion for Tarragona</a></nav>
+<nav class="pager" aria-label="More projects"><a href="catalan-grid-pypsa.html">Previous: Planning a renewable-rich 110 kV grid for cost and for blackouts</a><a href="capacity-expansion.html">Next: Least-cost renewable capacity expansion for Tarragona</a></nav>
     </article>
   </main>
 

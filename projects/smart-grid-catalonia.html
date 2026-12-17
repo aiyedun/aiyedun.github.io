@@ -68,16 +68,16 @@
 <tr><td>Storage and HVDC</td><td class="num">€48.35M</td><td class="num">€14.08M</td></tr>
 <tr><td>Demand response</td><td class="num">€53.32M</td><td class="num">€9.10M</td></tr>
 </tbody>
-<caption>Annual operating cost of each scenario: imported energy plus transformer and line failure penalties.</caption>
+<caption>Annual operating cost of each scenario in our group report: imported energy plus transformer and line failure penalties. The final version of our notebook gives €56.31M for storage and HVDC, the figure my PyPSA follow-up reproduces.</caption>
 </table></div>
 <figure><a class="zoom" href="../assets/img/smartgrid/bess-profile.png" title="Open full size"><img src="../assets/img/smartgrid/bess-profile.png" alt="Battery charge and discharge profile" width="1400" height="389" loading="lazy"></a><figcaption>Storage option: the battery charges in the early hours and discharges through the evening peak.</figcaption></figure>
 
 <h2>What we found</h2>
 <p>The renewables option was by far the cheapest to run. It removed every line overload, with the worst line at 60.33%, but transformer 1 still peaked at 109.32% and stayed above 80% for 19 hours, so the transformer remains the bottleneck. Demand response saved money but, with the tariff as defined, pushed shifted load onto the morning ramp and raised transformer 1 to 114.79% at 07:00. Our recommendation was to use demand response only alongside physical upgrades, with the cheap period ending earlier.</p>
 <p>The team also mapped a smart irrigation use case for the farmland around Igualada onto the five layers of the Smart Grid Architecture Model. We chose the layers together; one teammate completed the mapping.</p><h2>Follow-up in PyPSA</h2>
-<p>In December 2026 I rebuilt this study in PyPSA, matched it to PandaPower bus by bus, let the optimiser choose the upgrades, and used the network to test two of ENTSO-E's recommendations after the Iberian blackout. See <a href="catalan-grid-pypsa.html">the Catalan grid study in PyPSA</a>.</p>
+<p>In December 2026 I rebuilt this study in PyPSA, matched it to PandaPower bus by bus, let the optimiser choose the upgrades, and used the network to test two of ENTSO-E's recommendations after the Iberian blackout. See <a href="catalan-grid-pypsa.html">Planning a renewable-rich 110 kV grid for cost and for blackouts</a>, which also has the full technical report.</p>
 
-<nav class="pager" aria-label="More projects"><a href="grid-following-converter.html">Previous: Modelling and control of a grid-following voltage source converter</a><a href="catalan-grid-pypsa.html">Next: The Catalan grid study in PyPSA, with lessons from the Iberian blackout</a></nav>
+<nav class="pager" aria-label="More projects"><a href="grid-following-converter.html">Previous: Modelling and control of a grid-following voltage source converter</a><a href="catalan-grid-pypsa.html">Next: Planning a renewable-rich 110 kV grid for cost and for blackouts</a></nav>
     </article>
   </main>
 
