@@ -1,6 +1,6 @@
 # aiyedun.github.io
 
-Personal website of Rasheed Babatunde Aiyedun, power systems and control engineer.
+Personal website of Rasheed Babatunde Aiyedun, power and energy systems engineer.
 
 Live at https://aiyedun.github.io
 
