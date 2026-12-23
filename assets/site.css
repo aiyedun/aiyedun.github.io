@@ -69,6 +69,9 @@ main.page { padding-bottom: 4rem; }
 .hero-text { flex: 1 1 auto; min-width: 0; }
 .hero h1 { font-size: clamp(2.9rem, 7.4vw, 5.9rem); line-height: 0.93; margin-bottom: 1.3rem; }
 .role { font-family: var(--display); font-weight: 500; font-size: clamp(1.35rem, 2.4vw, 1.75rem); line-height: 1.25; margin: 0 0 1.2rem; }
+.role + .subrole { margin-top: -0.6rem; }
+.subrole { font-family: var(--display); font-weight: 500; font-size: clamp(1.02rem, 1.6vw, 1.2rem); line-height: 1.4; color: var(--muted); max-width: var(--measure); margin: 0 0 1.3rem; }
+.scope.scope-first { padding-bottom: 1.6rem; }
 .status { max-width: var(--measure); color: var(--muted); margin-bottom: 1.4rem; }
 .links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.6rem 1.75rem; font-family: var(--display); font-weight: 600; font-size: 1.2rem; }
 .portrait { flex: 0 0 auto; width: 16rem; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 4px; background: var(--rule); }
