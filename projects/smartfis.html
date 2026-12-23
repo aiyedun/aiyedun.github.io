@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SMARTFIS: a solar-powered smart fish pond | Rasheed Babatunde Aiyedun</title>
+  <meta name="claude:search" content="Personal portfolio website of a power and energy systems engineer, with pages for research, projects with figures from reports and simulations, publications, experience and contact. Light layout with condensed headings and a dark oscilloscope-style illustration on the home page. Also known as an academic homepage or online CV.">
+  <meta name="description" content="A fish pond that feeds the fish, changes dirty water and raises an alarm when someone tampers with it, with no one on site. Silver award at LIRIDE 2022.">
+  <meta name="author" content="Rasheed Babatunde Aiyedun">
+  <link rel="canonical" href="https://aiyedun.github.io/projects/smartfis.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SMARTFIS: a solar-powered smart fish pond | Rasheed Babatunde Aiyedun">
+  <meta property="og:description" content="A fish pond that feeds the fish, changes dirty water and raises an alarm when someone tampers with it, with no one on site. Silver award at LIRIDE 2022.">
+  <meta property="og:url" content="https://aiyedun.github.io/projects/smartfis.html">
+  <meta property="og:image" content="https://aiyedun.github.io/assets/img/portrait.jpg">
+  <meta name="theme-color" content="#0F1E30">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/barlow-semi-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="home" href="../index.html">R. B. Aiyedun</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="../index.html">Home</a></li><li><a href="../about.html">About</a></li><li><a href="../research.html">Research</a></li><li><a href="../projects.html" aria-current="page">Projects</a></li><li><a href="../publications.html">Publications</a></li><li><a href="../experience.html">Experience</a></li><li><a href="../contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="page">
+    <header class="project-head wrap">
+      <p class="crumbs"><a href="../projects.html">Projects</a> / Embedded systems and automation</p>
+      <h1>SMARTFIS: a solar-powered smart fish pond</h1>
+      <p class="lede">A fish pond that feeds the fish, changes dirty water and raises an alarm when someone tampers with it, with no one on site. Silver award at LIRIDE 2022.</p>
+    </header>
+    <article class="wrap prose">
+
+<dl class="facts"><dt>Context</dt><dd>Built at E'lord Technology in partnership with the LAUTECH Centre for Research, Innovation and Discovery (LAUCRID), Ogbomoso, Nigeria</dd><dt>When</dt><dd>2021</dd><dt>My role</dt><dd>Research and development engineer in the project team: control system design and Arduino firmware</dd><dt>Hardware</dt><dd>Arduino Uno, HC-SR04 ultrasonic sensor, water sensors, three 12 V motors with relay and transistor drivers, 12 V battery with a 7805 regulator, solar charging</dd><dt>Tools</dt><dd>Arduino (C), Proteus</dd><dt>Outcome</dt><dd>Silver award (second place), paper and product presentation, LIRIDE 2022</dd><dt>Video</dt><dd><a href="https://drive.google.com/file/d/1hA9fKVdHZuqcYT03bBEW_yaaXuqpIEBY/view?usp=sharing">Video of the pond system (Google Drive)</a></dd></dl>
+<h2>Background</h2>
+<p>Fish farming is a common source of income in Nigeria, but it needs someone at the pond every day to feed the fish and change the water, and feed and fish are often stolen. SMARTFIS automates the daily work so the farmer does not have to be there.</p>
+
+<h2>What it does</h2>
+<ul>
+<li>Feeds the fish automatically from a hopper.</li>
+<li>Tells clean water from dirty water and changes the water when it needs changing, keeping the level within limits.</li>
+<li>Sounds an alarm and notifies the farmer when it detects an intruder.</li>
+<li>Has a button for each task, so the farmer can run feeding or water changing by hand at any time.</li>
+<li>Runs on a solar panel with a backup battery that keeps it going for several days, and the used pond water can irrigate farmland nearby.</li>
+</ul>
+
+<h2>My part: the control system and firmware</h2>
+<p>I designed the control system and wrote the Arduino firmware. Each of the three motors is driven by a pair of relays through NPN transistors, so the firmware can start, reverse and stop it. The firmware schedules feeding, reads the water sensors to decide when to drain and refill the pond, watches the ultrasonic sensor for intruders and handles the manual buttons, which override the automatic cycle. As with Agrobot, I drew and tested the circuit in Proteus first.</p>
+<figure><a class="zoom" href="../assets/img/smartfis/circuit.png" title="Open full size"><img src="../assets/img/smartfis/circuit.png" alt="Proteus schematic of the SMARTFIS control circuit" width="1050" height="745" loading="lazy"></a><figcaption>Proteus schematic: Arduino Uno, HC-SR04 ultrasonic sensor, three 12 V motors each with its relay and transistor stage, and the 12 V supply with a 7805 regulator.</figcaption></figure>
+
+<h2>The build</h2>
+<div class="fig-pair"><figure><a class="zoom" href="../assets/img/smartfis/design-render.jpg" title="Open full size"><img src="../assets/img/smartfis/design-render.jpg" alt="3D render of the SMARTFIS frame with hopper and tank" width="900" height="500" loading="lazy"></a><figcaption>Design render: feed hopper, pond tank and frame.</figcaption></figure><figure class="photo"><a class="zoom" href="../assets/img/smartfis/rig.jpg" title="Open full size"><img src="../assets/img/smartfis/rig.jpg" alt="SMARTFIS prototype with a blue feeder, a white tank and a blue water drum" width="394" height="532" loading="lazy" style="max-width:min(100%, 400px)"></a><figcaption>The working prototype: feeder, pond tank and water reservoir.</figcaption></figure></div>
+
+<h2>Recognition</h2>
+<p>SMARTFIS won the silver award, second place in paper and product presentation, at LIRIDE 2022 (poster EGAT 22-014).</p>
+<figure><a class="zoom" href="../assets/img/smartfis/liride-poster.jpg" title="Open full size"><img src="../assets/img/smartfis/liride-poster.jpg" alt="Conference poster for SMARTFIS at LIRIDE 2022" width="1100" height="1540" loading="lazy" style="max-width:min(100%, 560px)"></a><figcaption>The LIRIDE 2022 poster, Development of Solar-Powered Smart Fishery System (SMARTFIS).</figcaption></figure>
+
+
+<nav class="pager" aria-label="More projects"><a href="agrobot.html">Previous: Agrobot: a solar-powered robot for weeding and irrigation</a><a href="../projects.html">All projects</a><a href="embedded-builds.html">Next: Earlier embedded and automation builds</a></nav>
+    </article>
+  </main>
+
+  <footer class="site wrap">
+    <p>© 2026 Rasheed Babatunde Aiyedun. Last updated December 2026.</p>
+    <p><a href="mailto:rbaiyedun@gmail.com">rbaiyedun@gmail.com</a> &nbsp; <a href="https://www.linkedin.com/in/rasheedaiyedun/">LinkedIn</a> &nbsp; <a href="https://github.com/aiyedun">GitHub</a></p>
+    <p>Visits are counted with GoatCounter, which uses no cookies and collects no personal data.</p>
+  </footer>
+  <script data-goatcounter="https://aiyedun-portfolio.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

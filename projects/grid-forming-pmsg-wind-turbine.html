@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grid-forming control of a 20 kW PMSG wind turbine | Rasheed Babatunde Aiyedun</title>
+  <meta name="claude:search" content="Personal portfolio website of a power and energy systems engineer, with pages for research, projects with figures from reports and simulations, publications, experience and contact. Light layout with condensed headings and a dark oscilloscope-style illustration on the home page. Also known as an academic homepage or online CV.">
+  <meta name="description" content="A Type 4 wind turbine whose load-side converter sets its own voltage and frequency, so its local load stays supplied with or without the grid. I rebuilt the back-to-back converter and its controls from the equations in Simulink, checked every stage against hand calculations, and wrote a 23-page technical report.">
+  <meta name="author" content="Rasheed Babatunde Aiyedun">
+  <link rel="canonical" href="https://aiyedun.github.io/projects/grid-forming-pmsg-wind-turbine.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Grid-forming control of a 20 kW PMSG wind turbine | Rasheed Babatunde Aiyedun">
+  <meta property="og:description" content="A Type 4 wind turbine whose load-side converter sets its own voltage and frequency, so its local load stays supplied with or without the grid. I rebuilt the back-to-back converter and its controls from the equations in Simulink, checked every stage against hand calculations, and wrote a 23-page technical report.">
+  <meta property="og:url" content="https://aiyedun.github.io/projects/grid-forming-pmsg-wind-turbine.html">
+  <meta property="og:image" content="https://aiyedun.github.io/assets/img/portrait.jpg">
+  <meta name="theme-color" content="#0F1E30">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/barlow-semi-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="home" href="../index.html">R. B. Aiyedun</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="../index.html">Home</a></li><li><a href="../about.html">About</a></li><li><a href="../research.html">Research</a></li><li><a href="../projects.html" aria-current="page">Projects</a></li><li><a href="../publications.html">Publications</a></li><li><a href="../experience.html">Experience</a></li><li><a href="../contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="page">
+    <header class="project-head wrap">
+      <p class="crumbs"><a href="../projects.html">Projects</a> / Converter control and grid stability</p>
+      <h1>Grid-forming control of a 20 kW PMSG wind turbine</h1>
+      <p class="lede">A Type 4 wind turbine whose load-side converter sets its own voltage and frequency, so its local load stays supplied with or without the grid. I rebuilt the back-to-back converter and its controls from the equations in Simulink, checked every stage against hand calculations, and wrote a 23-page technical report.</p>
+    </header>
+    <article class="wrap prose">
+
+<dl class="facts"><dt>Context</dt><dd>Independent study after the master's, extending the <a href='pmsg-wind-turbine.html'>DYCOS team wind turbine project</a> at École Centrale de Nantes</dd><dt>When</dt><dd>December 2026</dd><dt>My role</dt><dd>Sole author: modelling, control design and tuning, simulation and the report</dd><dt>Tools</dt><dd>MATLAB/Simulink with Specialized Power Systems; a switched model at 10 kHz, and averaged models for the stability study</dd><dt>Report</dt><dd><a href='../assets/docs/Aiyedun_Grid_Forming_PMSG_Wind_Turbine_Report.pdf'>Technical report, 23 pages (PDF)</a>, with the derivation of the controller gains and a calculated check for each stage of the model</dd></dl>
+<h2>Results in brief</h2>
+<ul>
+<li>When the grid is lost at rated wind, the load voltage moves from 368.0 to 364.6 V. The load sees no interruption and no controller is switched.</li>
+<li>On the grid, the converter delivers its power setpoint to within 0.1% at 20 kW.</li>
+<li>When the grid frequency drops by 0.1 Hz, the output rises by 4.38 kW without any command, with the energy taken from the rotor.</li>
+<li>The converter stays in step with the grid through a dip to 20% voltage lasting 150 ms.</li>
+<li>Calculated and simulated values agree to within 0.08% at every stage of the model.</li>
+</ul>
+
+<h2>The system</h2>
+<p>A 20 kW permanent magnet synchronous generator feeds a 750 V DC link through the machine-side converter. The load-side converter supplies a 380 V, 50 Hz local load of 10 kW through an LCL filter, and a breaker connects the load to a grid with a short-circuit ratio of 20. Each converter keeps one task in both modes: the machine side holds the DC link, the load side forms the voltage and frequency, and the pitch controller limits the rotor speed. Because the tasks never change, there is no switch between an islanded and a grid-connected controller, and losing the grid is only a change of load.</p>
+<figure><a class="zoom" href="../assets/img/gfm/system.png" title="Open full size"><img src="../assets/img/gfm/system.png" alt="Block diagram: wind turbine, PMSG, machine bridge, DC link, load bridge, LCL filter, breaker and grid, with the pitch, DC-voltage, load-side and synchronisation controllers below" width="1166" height="583" loading="lazy" style="max-width:min(100%, 760px)"></a><figcaption>The power path from the wind turbine to the grid, and the four control functions.</figcaption></figure>
+<p>The generator, the turbine and the converter-side inductor keep the values of the team model. I rebuilt the two converters, their controllers, the LCL filter, the droop control, the synchronisation and the fault ride-through from the equations. The model grew in eleven stages, and each stage was checked against values calculated by hand before the next one was added.</p>
+
+<h2>Control design</h2>
+<p>The current loops cancel the pole of the inductor with the zero of the PI controller. The loops around a storage element (the filter capacitor, the DC link and the rotor) are matched to a second-order response, so all but two of the gains follow from closed formulas. Active power sets the frequency and reactive power sets the voltage, with droop slopes of 1% and 5%. The controller produces its own angle by integrating its frequency, so it needs no phase-locked loop to run.</p>
+
+<h2>Challenges</h2>
+<p>The model did not work at once. These are the problems that shaped the final design, in the order they appeared.</p>
+<ol>
+<li>The pitch gains carried over from the team model, 70 and 20, had no derivation and did not fit the generator's inertia.</li>
+<li>Connecting the machine side to the real DC link drove the DC voltage to about 2,500 V and braked the rotor.</li>
+<li>The voltage control designed for islanded operation oscillated as soon as the grid was connected, and settled again after islanding.</li>
+<li>The planned closing window of 5 degrees was too wide for this grid. Closing at 5 degrees gave a current peak of 67 A against a limit of 47 A.</li>
+<li>Freezing the synchronisation signal after the breaker closed caused a step in power.</li>
+<li>During a deep voltage dip the converter ran ahead of the grid and lost synchronism afterwards.</li>
+<li>The breaker did not close after synchronisation, although every condition was met by the end of the run.</li>
+<li>The DC voltage showed a continuous ripple of about ±8 V near 300 Hz at higher load.</li>
+</ol>
+<p>The third had the largest effect on the design. A voltage controller designed for islanded operation cannot simply be connected to a grid.</p>
+
+<h2>Solutions</h2>
+<h3>Pitch gains</h3>
+<p>Linearising the rotor at 14 m/s showed that the old gains make sense only for an inertia constant of 4 s. The turbine rotor provides that, and the generator alone (0.014 s) does not. I included the turbine inertia in the shaft model, and the gains are now calculated for a damping ratio of 0.707.</p>
+<h3>DC-link overvoltage</h3>
+<p>The cause was one sign. The back-EMF term in the machine-side q-axis current loop was subtracted, where the generator equations add it. The PI controller then had to supply twice the back-EMF, 578 V, against an output limit of 375 V, so the current could not be controlled. Correcting the sign restored control.</p>
+<h3>Instability on the grid</h3>
+<p>The islanded voltage loop assumes that current from the bridge charges the filter capacitor. On a strong grid nearly all of that current flows into the grid instead. The voltage moves only by the drop across the 1.6 mH path to the grid, and that drop is turned by 90 degrees, so a correction on the d axis appears on the q axis and the two integrators work against each other. For a small proportional gain the stability condition missed by a factor of 48, so no small adjustment could have saved it.</p>
+<p>Two changes were made together: the proportional gain of the voltage controller went from 0.0097 to 0.1 A/V, and a virtual resistance of 0.4 Ω is subtracted in the voltage reference. A virtual resistance damps the loop like a real one but dissipates no power.</p>
+<figure><a class="zoom" href="../assets/img/gfm/damping-map.png" title="Open full size"><img src="../assets/img/gfm/damping-map.png" alt="Map of damping ratio against proportional gain and virtual resistance, with the islanded design at -0.55, gain only at -0.09, resistance only at -0.23 and both at +0.56" width="1141" height="675" loading="lazy" style="max-width:min(100%, 760px)"></a><figcaption>Damping ratio of the weakest grid-connected mode against the two design parameters (averaged model at 15 kW). The black line is the stability limit. Either change alone stays on the unstable side; together they reach 0.56 at a short-circuit ratio of 20, with 0.33 at a ratio of 5 and 0.98 when islanded, so one set of gains serves both modes.</figcaption></figure>
+<p>The cure has a price. At 20 kW the capacitor voltage falls from 310 to 301 V peak, and the converter absorbs 11.4 kvar from the grid even when its reactive setpoint is zero.</p>
+<h3>Closing window and hand-over</h3>
+<p>On this stiff connection one degree of angle moves about 5 kW, so a 5 degree window would mean a 25 kW jump. I tightened the window to 2 degrees, 0.1 Hz and 0.05 pu, held together for 0.1 s, which gave a current peak of 38 A in the averaged model. At the moment of closing, the synchronisation correction is set to the exact opposite of the droop offset and faded to zero over one second, so the power rises in a straight line from the load power to the setpoint instead of stepping.</p>
+<h3>Fault ride-through</h3>
+<p>During a dip the converter reaches its current limit and its power collapses. The droop control reads this as too little power and raises the frequency, and in 150 ms the converter gains about 17 degrees on the grid, far more than it can correct. Below 0.80 pu the droop error is now set to zero and the power filter holds its last value, so there is no false error when the voltage returns. Both are released above 0.85 pu.</p>
+<figure><a class="zoom" href="../assets/img/gfm/angle-during-dip.png" title="Open full size"><img src="../assets/img/gfm/angle-during-dip.png" alt="Plot of angle gained against time: about 19 degrees with no action, about 2 with freeze only, and zero with freeze and hold" width="1023" height="504" loading="lazy" style="max-width:min(100%, 640px)"></a><figcaption>Angle gained on the grid during a 150 ms dip, calculated with no action, with the frequency frozen only, and with freeze and hold.</figcaption></figure>
+
+<h2>Results</h2>
+<figure><a class="zoom" href="../assets/img/gfm/loss-of-grid.png" title="Open full size"><img src="../assets/img/gfm/loss-of-grid.png" alt="Four plots: rotor speed rising after 1 s, DC voltage steady at 750 V, converter frequency stepping to about 50.27 Hz, and power falling from 20 kW to the load power" width="984" height="922" loading="lazy" style="max-width:min(100%, 640px)"></a><figcaption>Loss of the grid at 1.0 s with 12 m/s wind and 20 kW output: rotor speed, DC voltage, frequency and power. The output falls to the 9.3 kW of the load and the frequency moves to 50.268 Hz, as the droop slope predicts.</figcaption></figure>
+<p>The turbine still captures 20 kW after the grid is lost, so the rotor speeds up until the pitch controller has reduced the power. If the wind cannot cover the load, the islanded system fails in the end: at 10 m/s with a 15 kW load, the averaged model predicts collapse of the DC voltage after about 8 s. An islanded wind turbine needs storage or load shedding for that case.</p>
+<div class="fig-pair"><figure><a class="zoom" href="../assets/img/gfm/synchronisation.png" title="Open full size"><img src="../assets/img/gfm/synchronisation.png" alt="Four plots: frequency, load voltage, power, and the angle across the breaker returning towards zero" width="944" height="1033" loading="lazy"></a><figcaption>Islanding at 0.5 s and synchronisation from 1.0 s. The angle error of -27.7 degrees is brought inside the window at 1.295 s, against 1.302 s calculated.</figcaption></figure><figure><a class="zoom" href="../assets/img/gfm/power-steps.png" title="Open full size"><img src="../assets/img/gfm/power-steps.png" alt="Three plots: active power following its steps, reactive power, and short frequency excursions at each step" width="984" height="1141" loading="lazy"></a><figcaption>Steps in the power setpoint to 10 and 20 kW and in the reactive setpoint to 5 kvar, on the grid. The overshoot is 11.5%, as calculated, with no oscillation in the full switching model.</figcaption></figure></div>
+<div class="fig-pair"><figure><a class="zoom" href="../assets/img/gfm/frequency-support.png" title="Open full size"><img src="../assets/img/gfm/frequency-support.png" alt="Three plots: rotor speed falling, converter and grid frequency stepping down to 49.9 Hz, and converter power rising" width="984" height="699" loading="lazy"></a><figcaption>Grid frequency drops from 50 to 49.9 Hz at 1.0 s with 10 m/s wind. The output rises by 4.38 kW at the peak, taken from the rotor, so the support is real but limited in time.</figcaption></figure><figure><a class="zoom" href="../assets/img/gfm/voltage-dip.png" title="Open full size"><img src="../assets/img/gfm/voltage-dip.png" alt="Four plots: three-phase load voltage dipping, converter current, DC voltage sagging and recovering, and frequency held during the dip" width="1023" height="1116" loading="lazy"></a><figcaption>Grid dip to 0.2 pu from 1.00 to 1.15 s. The converter stays in step, and the power is back within 5% of its setpoint 0.42 s after the voltage returns.</figcaption></figure></div>
+
+<h2>Still open</h2>
+<p>Two faults found during verification are not yet corrected in the full model. The breaker does not reclose automatically: the islanded load voltage sits only 0.040 pu from the grid against a limit of 0.050, and switching ripple on the unfiltered measurement keeps resetting the 0.1 s timer. A 1 ms filter keeps the gap between 0.038 and 0.043 pu in a separate simulation.</p>
+<p>The DC ripple came from a speed-limit block left at its default setting, so the controller divided by 3.49 rad/s while the rotor turned at about 17.5 rad/s, and the loop gain was five times too high. Setting the block as designed removes the ripple in a separate simulation. Neither fault showed in the averaged models. Both were found by comparing internal signals with what the measured currents imply.</p>
+<figure><a class="zoom" href="../assets/img/gfm/dc-ripple.png" title="Open full size"><img src="../assets/img/gfm/dc-ripple.png" alt="Two plots of DC voltage: a sustained oscillation of about plus or minus 7 V on top, a single 6 V dip that settles on the bottom" width="1062" height="726" loading="lazy" style="max-width:min(100%, 640px)"></a><figcaption>DC voltage after a load step from 10 to 15 kW, with the block as saved (top) and as designed (bottom). Separate switched simulation of the machine side.</figcaption></figure>
+
+<h2>Limitations and next steps</h2>
+<ul>
+<li>This is a simulation study. The converters switch, but dead time, sensor noise and saturation are not modelled, and the shaft is a single mass.</li>
+<li>The stability study leaves out the PWM delay. The voltage loop is now faster than the usual cascade rule allows, which needs checking before any hardware test.</li>
+<li>Only the strong grid, with a short-circuit ratio of 20, has been run in the switching model. The weak-grid cases are prepared. They are where this work meets my <a href="grid-following-converter.html">grid-following converter study</a>, which stayed stable at a short-circuit ratio of 1 only by giving up half its power.</li>
+<li>The voltage dip is balanced. Unbalanced faults need extra control.</li>
+</ul>
+<p>Next: apply both corrections and repeat the full tests, including automatic reclosing; run the weak-grid cases; and make the virtual resistance act only on fast changes, which an averaged study showed cuts the reactive draw from 11.2 to 1.9 kvar.</p>
+<p><a href="../assets/docs/Aiyedun_Grid_Forming_PMSG_Wind_Turbine_Report.pdf">Download the technical report (PDF, 23 pages)</a></p>
+
+<nav class="pager" aria-label="More projects"><a href="pmsg-wind-turbine.html">Previous: Modelling and control of a PMSG-based Type 4 wind turbine</a><a href="../projects.html">All projects</a><a href="wind-speed-forecasting-nigeria.html">Next: Wind speed forecasting for Northern Nigeria</a></nav>
+    </article>
+  </main>
+
+  <footer class="site wrap">
+    <p>© 2026 Rasheed Babatunde Aiyedun. Last updated December 2026.</p>
+    <p><a href="mailto:rbaiyedun@gmail.com">rbaiyedun@gmail.com</a> &nbsp; <a href="https://www.linkedin.com/in/rasheedaiyedun/">LinkedIn</a> &nbsp; <a href="https://github.com/aiyedun">GitHub</a></p>
+    <p>Visits are counted with GoatCounter, which uses no cookies and collects no personal data.</p>
+  </footer>
+  <script data-goatcounter="https://aiyedun-portfolio.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

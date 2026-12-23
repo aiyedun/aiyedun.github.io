@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agrobot: a solar-powered robot for weeding and irrigation | Rasheed Babatunde Aiyedun</title>
+  <meta name="claude:search" content="Personal portfolio website of a power and energy systems engineer, with pages for research, projects with figures from reports and simulations, publications, experience and contact. Light layout with condensed headings and a dark oscilloscope-style illustration on the home page. Also known as an academic homepage or online CV.">
+  <meta name="description" content="A farm robot that weeds and waters crops, avoids obstacles and takes commands from a phone. Gold award at LIRIDE 2022.">
+  <meta name="author" content="Rasheed Babatunde Aiyedun">
+  <link rel="canonical" href="https://aiyedun.github.io/projects/agrobot.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Agrobot: a solar-powered robot for weeding and irrigation | Rasheed Babatunde Aiyedun">
+  <meta property="og:description" content="A farm robot that weeds and waters crops, avoids obstacles and takes commands from a phone. Gold award at LIRIDE 2022.">
+  <meta property="og:url" content="https://aiyedun.github.io/projects/agrobot.html">
+  <meta property="og:image" content="https://aiyedun.github.io/assets/img/portrait.jpg">
+  <meta name="theme-color" content="#0F1E30">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/barlow-semi-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="home" href="../index.html">R. B. Aiyedun</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="../index.html">Home</a></li><li><a href="../about.html">About</a></li><li><a href="../research.html">Research</a></li><li><a href="../projects.html" aria-current="page">Projects</a></li><li><a href="../publications.html">Publications</a></li><li><a href="../experience.html">Experience</a></li><li><a href="../contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="page">
+    <header class="project-head wrap">
+      <p class="crumbs"><a href="../projects.html">Projects</a> / Embedded systems and automation</p>
+      <h1>Agrobot: a solar-powered robot for weeding and irrigation</h1>
+      <p class="lede">A farm robot that weeds and waters crops, avoids obstacles and takes commands from a phone. Gold award at LIRIDE 2022.</p>
+    </header>
+    <article class="wrap prose">
+
+<dl class="facts"><dt>Context</dt><dd>Built at E'lord Technology in partnership with the LAUTECH Centre for Research, Innovation and Discovery (LAUCRID), Ogbomoso, Nigeria</dd><dt>When</dt><dd>2021 to 2022</dd><dt>My role</dt><dd>Research and development engineer in the project team: control system design and Arduino firmware</dd><dt>Hardware</dt><dd>Arduino Nano, HC-05 Bluetooth module, two HC-SR04 ultrasonic sensors, relay and transistor drivers for two drive motors and a weeding blade motor, 12 V battery with a 7805 regulator, solar charging</dd><dt>Tools</dt><dd>Arduino (C), Proteus</dd><dt>Outcome</dt><dd>Gold award (first place), paper and product presentation, LAUTECH International Research, Innovation and Discovery Exhibition (LIRIDE 2022)</dd><dt>Video</dt><dd><a href="https://drive.google.com/file/d/1xktuybaJVsXuzBOewMf88lCRLJCQjxKr/view?usp=sharing">Video of the robot (Google Drive)</a></dd></dl>
+<h2>Background</h2>
+<p>Most small farms in Nigeria are still weeded and watered by hand, and the machines that do this on large farms cost too much and need constant supervision. Agrobot was our answer for a small farmer: a robot that does the routine work on its own and can be driven from a phone when needed.</p>
+
+<h2>What it does</h2>
+<ul>
+<li>Weeds the field with a motor-driven blade and irrigates plants, using soil moisture to decide when to water.</li>
+<li>Avoids obstacles with two ultrasonic sensors at the front, so it can move around the field without hitting anything.</li>
+<li>Takes commands from an Android phone over Bluetooth for weeding and other tasks.</li>
+<li>Runs on a battery charged by a solar panel, so it can work for long hours away from the grid.</li>
+<li>Was designed to stop working if it is taken outside its geofenced field, as protection against theft.</li>
+</ul>
+
+<h2>My part: the control system and firmware</h2>
+<p>I designed the control system and wrote the Arduino firmware. Each motor is driven by a pair of relays switched through NPN transistors, so the firmware can run it forward, reverse it or stop it. The firmware reads the two ultrasonic sensors and steers away from obstacles, takes commands from the Bluetooth module, and switches the blade and the irrigation according to the task and the soil moisture reading. I drew and tested the circuit in Proteus before the hardware was built.</p>
+<figure><a class="zoom" href="../assets/img/agrobot/circuit.png" title="Open full size"><img src="../assets/img/agrobot/circuit.png" alt="Proteus schematic of the Agrobot control circuit" width="1050" height="745" loading="lazy"></a><figcaption>Proteus schematic: Arduino Nano, HC-05 Bluetooth module, two HC-SR04 ultrasonic sensors, the relay and transistor stages for motors 1 and 2 and the blade motor, and the 12 V supply with a 7805 regulator.</figcaption></figure>
+
+<h2>From design to field test</h2>
+<figure><a class="zoom" href="../assets/img/agrobot/design-render.jpg" title="Open full size"><img src="../assets/img/agrobot/design-render.jpg" alt="3D render of the Agrobot body on four wheels" width="900" height="510" loading="lazy" style="max-width:min(100%, 640px)"></a><figcaption>Design render of the robot body and chassis.</figcaption></figure>
+<div class="fig-pair"><figure class="photo"><a class="zoom" href="../assets/img/agrobot/chassis-unpainted.jpg" title="Open full size"><img src="../assets/img/agrobot/chassis-unpainted.jpg" alt="Agrobot chassis with an unpainted body" width="900" height="818" loading="lazy"></a><figcaption>The built chassis before the body was finished.</figcaption></figure><figure class="photo"><a class="zoom" href="../assets/img/agrobot/chassis-finished.jpg" title="Open full size"><img src="../assets/img/agrobot/chassis-finished.jpg" alt="Agrobot with its finished black body" width="900" height="799" loading="lazy"></a><figcaption>The finished robot, April 2022.</figcaption></figure></div>
+<p>We then tested it outdoors, driving it through grass with the electronics in the open body.</p>
+<div class="fig-pair"><figure class="photo"><a class="zoom" href="../assets/img/agrobot/field-test-1.jpg" title="Open full size"><img src="../assets/img/agrobot/field-test-1.jpg" alt="Agrobot driving through grass" width="352" height="640" loading="lazy" style="max-width:min(100%, 320px)"></a><figcaption>Field test on grass.</figcaption></figure><figure class="photo"><a class="zoom" href="../assets/img/agrobot/field-test-2.jpg" title="Open full size"><img src="../assets/img/agrobot/field-test-2.jpg" alt="Agrobot in tall grass with the electronics visible" width="352" height="640" loading="lazy" style="max-width:min(100%, 320px)"></a><figcaption>The electronics bay during the field test.</figcaption></figure></div>
+
+<h2>Recognition</h2>
+<p>Agrobot won the gold award, first place in paper and product presentation, at the LAUTECH International Research, Innovation and Discovery Exhibition in 2022 (poster EGAT 22-016).</p>
+<figure><a class="zoom" href="../assets/img/agrobot/liride-poster.jpg" title="Open full size"><img src="../assets/img/agrobot/liride-poster.jpg" alt="Conference poster for Agrobot at LIRIDE 2022" width="1100" height="1540" loading="lazy" style="max-width:min(100%, 560px)"></a><figcaption>The LIRIDE 2022 poster, Design and Construction of Agrobot.</figcaption></figure>
+
+
+<nav class="pager" aria-label="More projects"><a href="wind-speed-forecasting-nigeria.html">Previous: Wind speed forecasting for Northern Nigeria</a><a href="../projects.html">All projects</a><a href="smartfis.html">Next: SMARTFIS: a solar-powered smart fish pond</a></nav>
+    </article>
+  </main>
+
+  <footer class="site wrap">
+    <p>© 2026 Rasheed Babatunde Aiyedun. Last updated December 2026.</p>
+    <p><a href="mailto:rbaiyedun@gmail.com">rbaiyedun@gmail.com</a> &nbsp; <a href="https://www.linkedin.com/in/rasheedaiyedun/">LinkedIn</a> &nbsp; <a href="https://github.com/aiyedun">GitHub</a></p>
+    <p>Visits are counted with GoatCounter, which uses no cookies and collects no personal data.</p>
+  </footer>
+  <script data-goatcounter="https://aiyedun-portfolio.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
